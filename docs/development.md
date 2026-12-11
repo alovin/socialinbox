@@ -56,4 +56,5 @@ Usually the parser stops finding posts and the inbox stays on "Loading…".
    and add a section to `CHANGELOG.md`.
 2. `npm run check && npm run package` writes
    `dist/socialinbox-<version>-chrome.zip` and `-firefox.zip`.
-3. Tag `v<version>`, push the tag and attach both zips to a GitHub release.
+3. Tag `v<version>` and push the tag. The Release workflow runs the checks,
+   builds both zips and attaches them to the GitHub release.

@@ -9,6 +9,7 @@
 A browser extension that shows your social feeds as a webmail inbox.
 Nothing leaves your browser.
 
+[![CI](https://github.com/yatping/socialinbox/actions/workflows/ci.yml/badge.svg)](https://github.com/yatping/socialinbox/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Latest release](https://img.shields.io/github/v/release/yatping/socialinbox)](https://github.com/yatping/socialinbox/releases/latest)
 ![Chrome](https://img.shields.io/badge/Chrome-MV3-4285F4)
