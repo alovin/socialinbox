@@ -1,0 +1,108 @@
+import { subjectOf } from '../../core/email';
+import type { Theme, ViewActions, ViewModel } from '../../core/theme';
+
+const LOAD_MORE_THRESHOLD_PX = 800;
+
+/**
+ * Shared plumbing for mail-like themes: styles, the scroll container,
+ * keeping scroll position across updates, infinite scroll and restoring the
+ * inbox position when coming back from a thread. Subclasses only build DOM.
+ */
+export abstract class MailTheme implements Theme {
+  abstract id: string;
+  abstract name: string;
+  abstract favicon: string;
+  protected abstract styles: string;
+
+  protected root!: ShadowRoot;
+  protected actions!: ViewActions;
+  /** The element whose children are replaced on each update. */
+  protected content!: HTMLElement;
+  /** The element that scrolls. */
+  protected scroller!: HTMLElement;
+
+  private lastView: ViewModel['view'] | undefined;
+  private lastThreadKey: string | undefined;
+  private inboxScroll = 0;
+  private wantMore = true;
+  private onScroll = () => {
+    const el = this.scroller;
+    if (this.lastView === 'inbox' && el.scrollHeight - el.scrollTop - el.clientHeight < LOAD_MORE_THRESHOLD_PX) {
+      this.requestMore();
+    }
+  };
+
+  documentTitle(vm: ViewModel): string {
+    const n = vm.unreadCount ? ` (${vm.unreadCount})` : '';
+    if (vm.view === 'thread' && vm.threadRoot) return `${subjectOf(vm.threadRoot)} - Mail`;
+    return `Inbox${n} - Mail`;
+  }
+
+  mount(root: ShadowRoot, actions: ViewActions): void {
+    this.root = root;
+    this.actions = actions;
+    adoptStyles(root, this.styles);
+    const { shell, content, scroller } = this.buildShell();
+    this.content = content;
+    this.scroller = scroller;
+    scroller.addEventListener('scroll', this.onScroll, { passive: true });
+    root.appendChild(shell);
+  }
+
+  update(vm: ViewModel): void {
+    const threadKey = vm.view === 'thread' ? vm.threadRoot?.conversationId : undefined;
+    const switched = vm.view !== this.lastView || threadKey !== this.lastThreadKey;
+    if (switched && this.lastView === 'inbox') this.inboxScroll = this.scroller.scrollTop;
+    const keep = this.scroller.scrollTop;
+
+    const node = vm.view === 'thread' ? this.renderThread(vm) : this.renderInbox(vm);
+    this.content.replaceChildren(node);
+    this.updateChrome(vm);
+
+    if (!switched) this.scroller.scrollTop = keep;
+    else this.scroller.scrollTop = vm.view === 'inbox' ? this.inboxScroll : 0;
+
+    this.lastView = vm.view;
+    this.lastThreadKey = threadKey;
+    this.wantMore = true;
+    // If the list does not fill the screen yet, ask for more right away.
+    if (vm.view === 'inbox' && !vm.loading) queueMicrotask(this.onScroll);
+  }
+
+  unmount(): void {
+    this.scroller?.removeEventListener('scroll', this.onScroll);
+    this.root?.replaceChildren();
+    if (this.root) this.root.adoptedStyleSheets = [];
+  }
+
+  /** Build the persistent frame. `content` is refilled on every update; `scroller` scrolls. */
+  protected abstract buildShell(): { shell: HTMLElement; content: HTMLElement; scroller: HTMLElement };
+  protected abstract renderInbox(vm: ViewModel): Node;
+  protected abstract renderThread(vm: ViewModel): Node;
+  /** Update parts of the shell that depend on state, like folder counts. */
+  protected updateChrome(_vm: ViewModel): void {}
+
+  private requestMore(): void {
+    if (!this.wantMore) return;
+    this.wantMore = false; // re-armed by the next update
+    this.actions.loadMore();
+  }
+}
+
+function adoptStyles(root: ShadowRoot, css: string): void {
+  // Constructable stylesheets are not blocked by the page's style-src CSP.
+  try {
+    const sheet = new CSSStyleSheet();
+    sheet.replaceSync(css);
+    root.adoptedStyleSheets = [sheet];
+  } catch {
+    const style = document.createElement('style');
+    style.textContent = css;
+    root.appendChild(style);
+  }
+}
+
+/** Turn an SVG string into a favicon URL. */
+export function svgFavicon(svg: string): string {
+  return `data:image/svg+xml,${encodeURIComponent(svg)}`;
+}

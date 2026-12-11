@@ -1,25 +1,31 @@
 import type { Post } from './model';
 
+/** One inbox row: a conversation, shown by the first post the site gave us. */
+export interface InboxRow {
+  post: Post;
+  /** Number of known posts in the conversation (shown like "(3)"). */
+  count: number;
+  unread: boolean;
+}
+
 export interface ViewModel {
   sourceName: string;
   view: 'inbox' | 'thread';
-  /** Inbox rows, newest site order. */
-  inbox: Post[];
+  inbox: InboxRow[];
   /** The open conversation, oldest first, when view === 'thread'. */
   thread: Post[];
   /** The post the user opened, used for the thread's subject line. */
   threadRoot?: Post;
   /** True until the first payload arrives. */
   loading: boolean;
-  /** Ids of posts the user has opened, rendered as read. */
-  readIds: ReadonlySet<string>;
+  unreadCount: number;
 }
 
 export interface ViewActions {
   openPost(post: Post): void;
   back(): void;
   loadMore(): void;
-  /** Show the real site (the boss key in reverse). */
+  /** Show the real site (the boss key in reverse), optionally at a post. */
   showOriginal(post?: Post): void;
   refresh(): void;
 }

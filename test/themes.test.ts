@@ -1,0 +1,58 @@
+// @vitest-environment jsdom
+import { describe, expect, it, vi } from 'vitest';
+import type { ViewActions, ViewModel } from '../src/core/theme';
+import { themes } from '../src/themes';
+import { makePost } from './helpers';
+
+function vm(over: Partial<ViewModel> = {}): ViewModel {
+  const a = makePost({ id: 'a', text: 'Subject A\nbody', media: [{ type: 'image', url: 'https://img/1.jpg' }] });
+  const b = makePost({ id: 'b', text: '<img src=x onerror=alert(1)>', author: { id: 'u2', name: 'Bob', handle: 'bob' } });
+  return {
+    sourceName: 'Test',
+    view: 'inbox',
+    inbox: [
+      { post: a, count: 3, unread: true },
+      { post: b, count: 1, unread: false },
+    ],
+    thread: [],
+    loading: false,
+    unreadCount: 1,
+    ...over,
+  };
+}
+
+function actions(): ViewActions {
+  return { openPost: vi.fn(), back: vi.fn(), loadMore: vi.fn(), showOriginal: vi.fn(), refresh: vi.fn() };
+}
+
+describe.each(Object.entries(themes))('theme %s', (_id, { create }) => {
+  it('renders inbox rows and opens a post on click', () => {
+    const host = document.createElement('div');
+    const root = host.attachShadow({ mode: 'open' });
+    const theme = create();
+    const act = actions();
+    theme.mount(root, act);
+    theme.update(vm());
+    expect(root.textContent).toContain('Subject A');
+    expect(root.textContent).toContain('Ada Lovelace');
+    // Post text is never parsed as HTML.
+    expect(root.querySelector('img[src="x"]')).toBeNull();
+    const row = [...root.querySelectorAll('[role="listitem"]')][0] as HTMLElement;
+    row.click();
+    expect(act.openPost).toHaveBeenCalledOnce();
+    expect(theme.documentTitle(vm())).toMatch(/Inbox \(1\)/);
+  });
+
+  it('renders a thread with every message and attachments', () => {
+    const host = document.createElement('div');
+    const root = host.attachShadow({ mode: 'open' });
+    const theme = create();
+    theme.mount(root, actions());
+    const posts = vm().inbox.map((r) => r.post);
+    theme.update(vm({ view: 'thread', thread: posts, threadRoot: posts[0] }));
+    expect(root.querySelectorAll('article')).toHaveLength(2);
+    expect(root.textContent).toContain('IMG_0001.jpg');
+    theme.unmount();
+    expect(root.childNodes).toHaveLength(0);
+  });
+});
