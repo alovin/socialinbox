@@ -17,10 +17,13 @@ npm run build       # bundles to dist/chrome and dist/firefox
 npm run watch       # rebuild on change
 npm test            # vitest
 npm run typecheck   # tsc --noEmit
+npm run format      # prettier --write .
+npm run check       # typecheck + format check + tests (what CI runs)
+npm run package     # build and zip dist/ for a release
 npm run preview     # dist/preview/index.html?theme=<id>[&thread=p0]
 ```
 
-Run `npm run typecheck && npm test` before every commit.
+Run `npm run check` before every commit.
 
 ## Layout
 

@@ -6,7 +6,11 @@ import { makePost } from './helpers';
 
 function vm(over: Partial<ViewModel> = {}): ViewModel {
   const a = makePost({ id: 'a', text: 'Subject A\nbody', media: [{ type: 'image', url: 'https://img/1.jpg' }] });
-  const b = makePost({ id: 'b', text: '<img src=x onerror=alert(1)>', author: { id: 'u2', name: 'Bob', handle: 'bob' } });
+  const b = makePost({
+    id: 'b',
+    text: '<img src=x onerror=alert(1)>',
+    author: { id: 'u2', name: 'Bob', handle: 'bob' },
+  });
   return {
     sourceName: 'Test',
     view: 'inbox',

@@ -3,19 +3,32 @@
   "version": "0.1.0",
   "private": true,
   "description": "Browse social media feeds in a webmail-style interface.",
-  "type": "module",
-  "devDependencies": {
-    "@types/chrome": "^0.3.10",
-    "@types/node": "^26.6.12",
-    "esbuild": "^0.28.2",
-    "jsdom": "^31.2.0",
-    "typescript": "^7.0.2",
-    "vitest": "^5.1.2"
+  "keywords": [
+    "browser-extension",
+    "chrome-extension",
+    "firefox-addon",
+    "webextension",
+    "manifest-v3",
+    "twitter",
+    "x",
+    "threads",
+    "gmail",
+    "outlook",
+    "boss-key"
+  ],
+  "homepage": "https://github.com/yatping/socialinbox#readme",
+  "bugs": {
+    "url": "https://github.com/yatping/socialinbox/issues"
   },
-  "license": "MIT",
   "repository": {
     "type": "git",
     "url": "https://github.com/yatping/socialinbox.git"
+  },
+  "license": "MIT",
+  "author": "Patrick Ng",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
   },
   "scripts": {
     "build": "node scripts/build.mjs",
@@ -23,6 +36,19 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "typecheck": "tsc --noEmit",
-    "preview": "node scripts/preview.mjs"
+    "preview": "node scripts/preview.mjs",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "check": "npm run typecheck && npm run format:check && npm test",
+    "package": "npm run build && node scripts/package.mjs"
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.3.10",
+    "@types/node": "^26.6.12",
+    "esbuild": "^0.28.2",
+    "jsdom": "^31.2.0",
+    "prettier": "^3.10.2",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
   }
 }

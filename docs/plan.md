@@ -22,18 +22,18 @@ Each step is one commit.
 
 ## Steps
 
-| # | Step | Status |
-|---|------|--------|
-| 1 | Project docs: `AGENTS.md`, `docs/` (plan, architecture) | done |
-| 2 | Tooling: TypeScript, esbuild build, Vitest, MV3 manifest | done |
-| 3 | Core: normalized model, post store, adapter/theme contracts, settings, email mapping | done |
-| 4 | Network bridge: main-world `fetch`/XHR interceptor with replay buffer | done |
-| 5 | X source adapter + fixtures + tests | done |
-| 6 | Gmail-style theme | done |
-| 7 | Content controller (overlay, boss key, tab disguise) + popup settings | done |
-| 8 | Outlook-style theme | done |
-| 9 | Threads source adapter + fixtures + tests | done |
-| 10 | Docs: adding a source, adding a theme, development guide | done |
+| #   | Step                                                                                 | Status |
+| --- | ------------------------------------------------------------------------------------ | ------ |
+| 1   | Project docs: `AGENTS.md`, `docs/` (plan, architecture)                              | done   |
+| 2   | Tooling: TypeScript, esbuild build, Vitest, MV3 manifest                             | done   |
+| 3   | Core: normalized model, post store, adapter/theme contracts, settings, email mapping | done   |
+| 4   | Network bridge: main-world `fetch`/XHR interceptor with replay buffer                | done   |
+| 5   | X source adapter + fixtures + tests                                                  | done   |
+| 6   | Gmail-style theme                                                                    | done   |
+| 7   | Content controller (overlay, boss key, tab disguise) + popup settings                | done   |
+| 8   | Outlook-style theme                                                                  | done   |
+| 9   | Threads source adapter + fixtures + tests                                            | done   |
+| 10  | Docs: adding a source, adding a theme, development guide                             | done   |
 
 ## Later
 

@@ -7,14 +7,14 @@ site, so every theme works with every source.
 
 `Theme` in `src/core/theme.ts`:
 
-| Member | Purpose |
-|--------|---------|
-| `id`, `name` | Settings key and popup label. |
-| `favicon` | A `data:` URL shown as the tab icon while the disguise is on. |
-| `documentTitle(vm)` | The tab title. |
-| `mount(root, actions)` | Build the frame inside a shadow root. |
-| `update(vm)` | Render the current `ViewModel`. Called on every change. |
-| `unmount()` | Remove everything `mount` created. |
+| Member                 | Purpose                                                       |
+| ---------------------- | ------------------------------------------------------------- |
+| `id`, `name`           | Settings key and popup label.                                 |
+| `favicon`              | A `data:` URL shown as the tab icon while the disguise is on. |
+| `documentTitle(vm)`    | The tab title.                                                |
+| `mount(root, actions)` | Build the frame inside a shadow root.                         |
+| `update(vm)`           | Render the current `ViewModel`. Called on every change.       |
+| `unmount()`            | Remove everything `mount` created.                            |
 
 `ViewModel` holds `inbox` rows (one per conversation, with `count` and
 `unread`), the open `thread` (oldest first) and its `threadRoot`, plus
@@ -40,8 +40,12 @@ export class FooTheme extends MailTheme {
     const shell = h('div', { class: 'app' }, /* top bar, sidebar… */ scroller);
     return { shell, content, scroller };
   }
-  protected renderInbox(vm: ViewModel): Node { /* rows */ }
-  protected renderThread(vm: ViewModel): Node { /* messages */ }
+  protected renderInbox(vm: ViewModel): Node {
+    /* rows */
+  }
+  protected renderThread(vm: ViewModel): Node {
+    /* messages */
+  }
 }
 ```
 

@@ -244,7 +244,11 @@ class TabDisguise {
         }
       });
       // Watch <head> only: watching the whole page would fire on every feed update.
-      this.observer.observe(document.head ?? document.documentElement, { subtree: true, childList: true, characterData: true });
+      this.observer.observe(document.head ?? document.documentElement, {
+        subtree: true,
+        childList: true,
+        characterData: true,
+      });
     }
   }
 

@@ -34,7 +34,10 @@ export abstract class MailTheme implements Theme {
   private wantMore = true;
   private onScroll = () => {
     const el = this.scroller;
-    if ((this.splitView || this.lastView === 'inbox') && el.scrollHeight - el.scrollTop - el.clientHeight < LOAD_MORE_THRESHOLD_PX) {
+    if (
+      (this.splitView || this.lastView === 'inbox') &&
+      el.scrollHeight - el.scrollTop - el.clientHeight < LOAD_MORE_THRESHOLD_PX
+    ) {
       this.requestMore();
     }
   };

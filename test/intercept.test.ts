@@ -9,9 +9,14 @@ function setup() {
   const win = window as Window & typeof globalThis;
   // jsdom's postMessage does not deliver same-window messages with a source; emulate the browser.
   win.postMessage = ((data: unknown) =>
-    setTimeout(() => win.dispatchEvent(new MessageEvent('message', { data, source: win })), 0)) as typeof win.postMessage;
+    setTimeout(
+      () => win.dispatchEvent(new MessageEvent('message', { data, source: win })),
+      0,
+    )) as typeof win.postMessage;
   win.fetch = (async (input: RequestInfo | URL) =>
-    new Response(JSON.stringify({ from: String(input) }), { headers: { 'content-type': 'application/json' } })) as typeof fetch;
+    new Response(JSON.stringify({ from: String(input) }), {
+      headers: { 'content-type': 'application/json' },
+    })) as typeof fetch;
   installInterceptor(win, { id: 't', matchHost: () => true, capture: (u) => u.includes('/feed') });
   const got: PayloadMessage[] = [];
   win.addEventListener('message', (e) => {

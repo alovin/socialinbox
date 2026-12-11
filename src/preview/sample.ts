@@ -45,11 +45,27 @@ export function samplePosts(now = Date.now()): ParsedPost[] {
   // Replies to the first post, so it shows as a conversation.
   out.push(
     {
-      post: { ...out[0]!.post, id: 'r1', author: { id: 'priya_r', name: 'Priya Raman', handle: 'priya_r' }, text: 'Thursday works for me. I will add the hiring update.', createdAt: now - 20 * 60_000, inReplyToId: 'p0', media: [] },
+      post: {
+        ...out[0]!.post,
+        id: 'r1',
+        author: { id: 'priya_r', name: 'Priya Raman', handle: 'priya_r' },
+        text: 'Thursday works for me. I will add the hiring update.',
+        createdAt: now - 20 * 60_000,
+        inReplyToId: 'p0',
+        media: [],
+      },
       origin: 'thread',
     },
     {
-      post: { ...out[0]!.post, id: 'r2', author: { id: 'mayachen', name: 'Maya Chen', handle: 'mayachen' }, text: 'Perfect, thanks Priya!', createdAt: now - 5 * 60_000, inReplyToId: 'r1', media: [] },
+      post: {
+        ...out[0]!.post,
+        id: 'r2',
+        author: { id: 'mayachen', name: 'Maya Chen', handle: 'mayachen' },
+        text: 'Perfect, thanks Priya!',
+        createdAt: now - 5 * 60_000,
+        inReplyToId: 'r1',
+        media: [],
+      },
       origin: 'thread',
     },
   );

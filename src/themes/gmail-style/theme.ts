@@ -33,7 +33,11 @@ export class GmailStyleTheme extends MailTheme {
     const content = h('div', { class: 'content' });
     const scroller = h('main', { class: 'panel' }, content);
     const iconBtn = (path: string, title: string, onClick?: () => void) =>
-      h('button', { class: 'icon-btn', title, 'aria-label': title, on: onClick ? { click: onClick } : undefined }, icon(path));
+      h(
+        'button',
+        { class: 'icon-btn', title, 'aria-label': title, on: onClick ? { click: onClick } : undefined },
+        icon(path),
+      );
 
     const shell = h(
       'div',
@@ -73,14 +77,19 @@ export class GmailStyleTheme extends MailTheme {
           FOLDERS.map(([name, path], i) =>
             h(
               'a',
-              { class: `folder${i === 0 ? ' active' : ''}`, on: i === 0 ? { click: () => this.actions.back() } : undefined },
+              {
+                class: `folder${i === 0 ? ' active' : ''}`,
+                on: i === 0 ? { click: () => this.actions.back() } : undefined,
+              },
               icon(path),
               h('span', { class: 'folder-name' }, name),
               i === 0 ? this.inboxCount : null,
             ),
           ),
           h('div', { class: 'labels-head' }, 'Labels'),
-          ['Work', 'Personal'].map((l) => h('a', { class: 'folder' }, icon(ICONS.label), h('span', { class: 'folder-name' }, l))),
+          ['Work', 'Personal'].map((l) =>
+            h('a', { class: 'folder' }, icon(ICONS.label), h('span', { class: 'folder-name' }, l)),
+          ),
         ),
         scroller,
       ),
@@ -97,7 +106,11 @@ export class GmailStyleTheme extends MailTheme {
       'div',
       { class: 'toolbar' },
       h('span', { class: 'checkbox' }),
-      h('button', { class: 'icon-btn', title: 'Refresh', on: { click: () => this.actions.refresh() } }, icon(ICONS.refresh)),
+      h(
+        'button',
+        { class: 'icon-btn', title: 'Refresh', on: { click: () => this.actions.refresh() } },
+        icon(ICONS.refresh),
+      ),
       h('button', { class: 'icon-btn', title: 'More' }, icon(ICONS.more)),
       h('span', { class: 'spacer' }),
       h('span', { class: 'range' }, vm.inbox.length ? `1–${vm.inbox.length} of many` : ''),
@@ -113,14 +126,23 @@ export class GmailStyleTheme extends MailTheme {
       ].map(([name, path], i) => h('div', { class: `tab${i === 0 ? ' active' : ''}` }, icon(path!), name!)),
     );
     if (vm.loading && !vm.inbox.length) return h('div', null, toolbar, tabs, h('div', { class: 'empty' }, 'Loading…'));
-    if (!vm.inbox.length) return h('div', null, toolbar, tabs, h('div', { class: 'empty' }, 'Your Primary tab is empty.'));
+    if (!vm.inbox.length)
+      return h('div', null, toolbar, tabs, h('div', { class: 'empty' }, 'Your Primary tab is empty.'));
     return h(
       'div',
       null,
       toolbar,
       tabs,
-      h('div', { class: 'rows', role: 'list' }, vm.inbox.map((r) => this.row(r))),
-      h('div', { class: 'more-row' }, h('button', { class: 'text-btn', on: { click: () => this.actions.loadMore() } }, 'Load older messages')),
+      h(
+        'div',
+        { class: 'rows', role: 'list' },
+        vm.inbox.map((r) => this.row(r)),
+      ),
+      h(
+        'div',
+        { class: 'more-row' },
+        h('button', { class: 'text-btn', on: { click: () => this.actions.loadMore() } }, 'Load older messages'),
+      ),
     );
   }
 
@@ -145,7 +167,18 @@ export class GmailStyleTheme extends MailTheme {
         { class: 'line' },
         h('span', { class: 'subject' }, subjectOf(post)),
         h('span', { class: 'snippet' }, `\u00a0-\u00a0${snippetOf(post) || `@${post.author.handle}`}`),
-        post.media.length ? h('span', { class: 'chips' }, h('span', { class: 'chip' }, icon(ICONS.image, 'icon small'), `${post.media.length} attachment${post.media.length > 1 ? 's' : ''}`)) : null,
+        post.media.length
+          ? h(
+              'span',
+              { class: 'chips' },
+              h(
+                'span',
+                { class: 'chip' },
+                icon(ICONS.image, 'icon small'),
+                `${post.media.length} attachment${post.media.length > 1 ? 's' : ''}`,
+              ),
+            )
+          : null,
       ),
       post.media.length ? icon(ICONS.attach, 'icon clip') : h('span'),
       h('span', { class: 'date' }, shortDate(post.createdAt)),
@@ -161,12 +194,20 @@ export class GmailStyleTheme extends MailTheme {
       h(
         'div',
         { class: 'toolbar' },
-        h('button', { class: 'icon-btn', title: 'Back to Inbox', on: { click: () => this.actions.back() } }, icon(ICONS.back)),
+        h(
+          'button',
+          { class: 'icon-btn', title: 'Back to Inbox', on: { click: () => this.actions.back() } },
+          icon(ICONS.back),
+        ),
         h('button', { class: 'icon-btn', title: 'Archive' }, icon(ICONS.archive)),
         h('button', { class: 'icon-btn', title: 'Delete' }, icon(ICONS.trash)),
         h('button', { class: 'icon-btn', title: 'Snooze' }, icon(ICONS.clock)),
         h('span', { class: 'spacer' }),
-        h('button', { class: 'icon-btn', title: 'Open original', on: { click: () => this.actions.showOriginal(root) } }, icon(ICONS.open)),
+        h(
+          'button',
+          { class: 'icon-btn', title: 'Open original', on: { click: () => this.actions.showOriginal(root) } },
+          icon(ICONS.open),
+        ),
       ),
       h(
         'div',
@@ -176,8 +217,18 @@ export class GmailStyleTheme extends MailTheme {
         h(
           'div',
           { class: 'reply-bar' },
-          h('button', { class: 'pill', on: { click: () => this.actions.showOriginal(root) } }, icon(ICONS.reply), 'Reply'),
-          h('button', { class: 'pill', on: { click: () => this.actions.showOriginal(root) } }, icon(ICONS.forward), 'Forward'),
+          h(
+            'button',
+            { class: 'pill', on: { click: () => this.actions.showOriginal(root) } },
+            icon(ICONS.reply),
+            'Reply',
+          ),
+          h(
+            'button',
+            { class: 'pill', on: { click: () => this.actions.showOriginal(root) } },
+            icon(ICONS.forward),
+            'Forward',
+          ),
         ),
       ),
     );
@@ -202,7 +253,12 @@ export class GmailStyleTheme extends MailTheme {
           icon(ICONS.reply, 'icon'),
           icon(ICONS.more, 'icon'),
         ),
-        h('div', { class: 'to' }, p.repostedBy ? `via ${p.repostedBy.name}` : 'to me', icon(ICONS.chevronDown, 'icon small')),
+        h(
+          'div',
+          { class: 'to' },
+          p.repostedBy ? `via ${p.repostedBy.name}` : 'to me',
+          icon(ICONS.chevronDown, 'icon small'),
+        ),
         body(p, { text: 'msg-text', quote: 'quote', attachments: 'atts' }),
       ),
     );

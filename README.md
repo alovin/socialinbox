@@ -7,9 +7,9 @@ mail client.
 It only changes how the page looks in your browser. There is no backend,
 no account, and nothing you read leaves your machine.
 
-| Source | Themes |
-|--------|--------|
-| Threads | Gmail-style, Outlook-style |
+| Source      | Themes                     |
+| ----------- | -------------------------- |
+| Threads     | Gmail-style, Outlook-style |
 | X (Twitter) | Gmail-style, Outlook-style |
 
 ## Install (development build)

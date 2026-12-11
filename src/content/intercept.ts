@@ -43,7 +43,8 @@ export function installInterceptor(win: Window & typeof globalThis, spec: Captur
       const res = await origFetch.apply(this, args);
       try {
         const input = args[0];
-        const url = res.url || absolute(typeof input === 'string' ? input : input instanceof URL ? input.href : input.url);
+        const url =
+          res.url || absolute(typeof input === 'string' ? input : input instanceof URL ? input.href : input.url);
         if (spec.capture(url)) {
           res
             .clone()

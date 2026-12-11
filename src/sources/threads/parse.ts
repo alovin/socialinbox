@@ -83,7 +83,11 @@ function pkOf(raw: Record<string, unknown>): string | undefined {
 }
 
 function looksLikePost(o: Record<string, unknown>): boolean {
-  return typeof dig(o, 'user', 'username') === 'string' && (o.code !== undefined || o.pk !== undefined) && o.taken_at !== undefined;
+  return (
+    typeof dig(o, 'user', 'username') === 'string' &&
+    (o.code !== undefined || o.pk !== undefined) &&
+    o.taken_at !== undefined
+  );
 }
 
 /** Read the feed data Threads embeds in `<script type="application/json">` tags at load. */
@@ -167,7 +171,11 @@ function parseMedia(raw: Record<string, unknown>): Media[] {
     const url = str(dig(m, 'image_versions2', 'candidates', 0, 'url'));
     if (!url) continue;
     const videos = dig(m, 'video_versions');
-    out.push({ type: Array.isArray(videos) && videos.length ? 'video' : 'image', url, alt: parts.length === 1 ? alt : undefined });
+    out.push({
+      type: Array.isArray(videos) && videos.length ? 'video' : 'image',
+      url,
+      alt: parts.length === 1 ? alt : undefined,
+    });
   }
   return out;
 }

@@ -10,6 +10,8 @@ npm run build        # dist/chrome and dist/firefox
 npm run watch        # rebuild on change (restart it after editing static/)
 npm test             # unit tests (Vitest)
 npm run typecheck    # tsc --noEmit
+npm run format       # format everything with Prettier
+npm run check        # typecheck + format check + tests
 npm run preview      # dist/preview/index.html: themes with sample data
 node scripts/make-icons.mjs   # regenerate toolbar icons
 ```
@@ -33,7 +35,10 @@ node scripts/make-icons.mjs   # regenerate toolbar icons
 - To see what the interceptor captured, run this in the page console:
 
   ```js
-  addEventListener('message', (e) => e.data?.type === 'socialinbox:payload' && console.log(e.data.url, JSON.parse(e.data.body)));
+  addEventListener(
+    'message',
+    (e) => e.data?.type === 'socialinbox:payload' && console.log(e.data.url, JSON.parse(e.data.body)),
+  );
   ```
 
 ## When a site changes
@@ -47,5 +52,8 @@ Usually the parser stops finding posts and the inbox stays on "Loading…".
 
 ## Releasing
 
-Bump `version` in `package.json` (the build copies it into the manifest),
-run `npm run build`, and zip `dist/chrome` or `dist/firefox`.
+1. Bump `version` in `package.json` (the build copies it into the manifest)
+   and add a section to `CHANGELOG.md`.
+2. `npm run check && npm run package` writes
+   `dist/socialinbox-<version>-chrome.zip` and `-firefox.zip`.
+3. Tag `v<version>`, push the tag and attach both zips to a GitHub release.

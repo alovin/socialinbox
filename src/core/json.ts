@@ -32,7 +32,10 @@ export function num(v: unknown): number | undefined {
  * Depth-first walk over every object in a JSON value, in document order.
  * The visitor returns true to stop descending into that object.
  */
-export function walk(v: unknown, visit: (obj: Record<string, unknown>, key: string | undefined) => boolean | void): void {
+export function walk(
+  v: unknown,
+  visit: (obj: Record<string, unknown>, key: string | undefined) => boolean | void,
+): void {
   const stack: [unknown, string | undefined][] = [[v, undefined]];
   while (stack.length) {
     const [cur, key] = stack.pop()!;

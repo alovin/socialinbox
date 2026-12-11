@@ -37,12 +37,16 @@ export class OutlookStyleTheme extends MailTheme {
     this.listHead = h('div', { class: 'list-head' });
     const content = h('div', { class: 'list' });
     const scroller = h('div', { class: 'list-scroll' }, content);
-    const iconBtn = (path: string, title: string) => h('button', { class: 'icon-btn', title, 'aria-label': title }, icon(path));
+    const iconBtn = (path: string, title: string) =>
+      h('button', { class: 'icon-btn', title, 'aria-label': title }, icon(path));
 
     const folder = (name: string, path: string, opts: { active?: boolean; count?: HTMLElement } = {}) =>
       h(
         'a',
-        { class: `folder${opts.active ? ' active' : ''}`, on: opts.active ? { click: () => this.actions.back() } : undefined },
+        {
+          class: `folder${opts.active ? ' active' : ''}`,
+          on: opts.active ? { click: () => this.actions.back() } : undefined,
+        },
         icon(path),
         h('span', { class: 'folder-name' }, name),
         opts.count ?? null,
@@ -56,7 +60,12 @@ export class OutlookStyleTheme extends MailTheme {
         { class: 'topbar' },
         h('div', { class: 'waffle' }, iconBtn(ICONS.apps, 'App launcher')),
         h('div', { class: 'app-name' }, 'Mail'),
-        h('label', { class: 'search' }, icon(ICONS.search), h('input', { type: 'text', placeholder: 'Search', 'aria-label': 'Search' })),
+        h(
+          'label',
+          { class: 'search' },
+          icon(ICONS.search),
+          h('input', { type: 'text', placeholder: 'Search', 'aria-label': 'Search' }),
+        ),
         h(
           'div',
           { class: 'top-actions' },
@@ -92,7 +101,9 @@ export class OutlookStyleTheme extends MailTheme {
             [ICONS.calendar, 'Calendar', false],
             [ICONS.people, 'People', false],
             [ICONS.check, 'To Do', false],
-          ].map(([p, label, on]) => h('button', { class: `rail-btn${on ? ' on' : ''}`, title: label as string }, icon(p as string))),
+          ].map(([p, label, on]) =>
+            h('button', { class: `rail-btn${on ? ' on' : ''}`, title: label as string }, icon(p as string)),
+          ),
         ),
         h(
           'nav',
@@ -139,7 +150,11 @@ export class OutlookStyleTheme extends MailTheme {
       { role: 'list' },
       h('div', { class: 'day' }, 'Today'),
       vm.inbox.map((r) => this.item(r, r.post.conversationId === selected)),
-      h('div', { class: 'more-row' }, h('button', { class: 'link-btn', on: { click: () => this.actions.loadMore() } }, 'Load more items')),
+      h(
+        'div',
+        { class: 'more-row' },
+        h('button', { class: 'link-btn', on: { click: () => this.actions.loadMore() } }, 'Load more items'),
+      ),
     );
   }
 
@@ -174,7 +189,11 @@ export class OutlookStyleTheme extends MailTheme {
           h('span', { class: 'date' }, shortDate(post.createdAt)),
         ),
         h('div', { class: 'subject' }, subjectOf(post)),
-        h('div', { class: 'preview' }, snippetOf(post) || (post.repostedBy ? `Forwarded by ${post.repostedBy.name}` : `@${post.author.handle}`)),
+        h(
+          'div',
+          { class: 'preview' },
+          snippetOf(post) || (post.repostedBy ? `Forwarded by ${post.repostedBy.name}` : `@${post.author.handle}`),
+        ),
       ),
     );
   }
@@ -184,7 +203,13 @@ export class OutlookStyleTheme extends MailTheme {
     if (!root) {
       this.shownThread = undefined;
       this.reading.replaceChildren(
-        h('div', { class: 'nothing' }, icon(ICONS.mail, 'icon big'), h('div', null, 'Select an item to read'), h('div', { class: 'faint' }, 'Nothing is selected')),
+        h(
+          'div',
+          { class: 'nothing' },
+          icon(ICONS.mail, 'icon big'),
+          h('div', null, 'Select an item to read'),
+          h('div', { class: 'faint' }, 'Nothing is selected'),
+        ),
       );
       return;
     }
@@ -200,7 +225,11 @@ export class OutlookStyleTheme extends MailTheme {
         'div',
         { class: 'conv-head' },
         h('h2', null, subjectOf(root)),
-        h('button', { class: 'icon-btn', title: 'Open original', on: { click: () => this.actions.showOriginal(root) } }, icon(ICONS.open)),
+        h(
+          'button',
+          { class: 'icon-btn', title: 'Open original', on: { click: () => this.actions.showOriginal(root) } },
+          icon(ICONS.open),
+        ),
         h('button', { class: 'icon-btn', title: 'Close', on: { click: () => this.actions.back() } }, icon(ICONS.back)),
       ),
       ...posts.map((p) => this.message(p, root)),
@@ -219,14 +248,27 @@ export class OutlookStyleTheme extends MailTheme {
         h(
           'div',
           { class: 'card-who' },
-          h('div', null, h('span', { class: 'from' }, p.author.name), h('span', { class: 'addr' }, ` <@${p.author.handle}>`)),
+          h(
+            'div',
+            null,
+            h('span', { class: 'from' }, p.author.name),
+            h('span', { class: 'addr' }, ` <@${p.author.handle}>`),
+          ),
           h('div', { class: 'to' }, p.repostedBy ? `Forwarded by ${p.repostedBy.name}` : 'To: You'),
         ),
         h(
           'div',
           { class: 'card-actions' },
-          h('button', { class: 'icon-btn small', title: 'Reply', on: { click: () => this.actions.showOriginal(root) } }, icon(ICONS.reply, 'icon small')),
-          h('button', { class: 'icon-btn small', title: 'Forward', on: { click: () => this.actions.showOriginal(root) } }, icon(ICONS.forward, 'icon small')),
+          h(
+            'button',
+            { class: 'icon-btn small', title: 'Reply', on: { click: () => this.actions.showOriginal(root) } },
+            icon(ICONS.reply, 'icon small'),
+          ),
+          h(
+            'button',
+            { class: 'icon-btn small', title: 'Forward', on: { click: () => this.actions.showOriginal(root) } },
+            icon(ICONS.forward, 'icon small'),
+          ),
           h('button', { class: 'icon-btn small', title: 'More actions' }, icon(ICONS.moreH, 'icon small')),
           h('div', { class: 'when' }, longDate(p.createdAt)),
         ),

@@ -39,7 +39,9 @@ describe('Threads parser: feed', () => {
     expect(p.author).toMatchObject({ name: 'Alice Example', handle: 'alice.example', verified: true });
     expect(p.text).toBe('Morning walk by the river\nThe light was perfect today.');
     expect(p.createdAt).toBe(1765368000 * 1000);
-    expect(p.media).toEqual([{ type: 'image', url: 'https://scontent.cdninstagram.com/img/1_big.jpg', alt: 'A river at dawn' }]);
+    expect(p.media).toEqual([
+      { type: 'image', url: 'https://scontent.cdninstagram.com/img/1_big.jpg', alt: 'A river at dawn' },
+    ]);
     expect(p.metrics).toEqual({ likes: 5, replies: 1, reposts: 0 });
     expect(p.url).toBe('https://www.threads.com/@alice.example/post/DAbc001');
   });
