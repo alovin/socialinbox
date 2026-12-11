@@ -32,7 +32,7 @@ Each step is one commit.
 | 6 | Gmail-style theme | done |
 | 7 | Content controller (overlay, boss key, tab disguise) + popup settings | done |
 | 8 | Outlook-style theme | done |
-| 9 | Threads source adapter + fixtures + tests | todo |
+| 9 | Threads source adapter + fixtures + tests | done |
 | 10 | Docs: adding a source, adding a theme, development guide | todo |
 
 ## Later

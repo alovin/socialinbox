@@ -1,0 +1,325 @@
+{
+ "data": {
+  "feedData": {
+   "edges": [
+    {
+     "node": {
+      "text_post_app_thread": {
+       "id": "t1",
+       "thread_items": [
+        {
+         "post": {
+          "pk": "3001",
+          "id": "3001_201",
+          "code": "DAbc001",
+          "user": {
+           "pk": "201",
+           "id": "201",
+           "username": "alice.example",
+           "profile_pic_url": "https://scontent.cdninstagram.com/v/201.jpg",
+           "is_verified": true,
+           "friendship_status": null,
+           "full_name": "Alice Example"
+          },
+          "caption": {
+           "text": "Morning walk by the river\nThe light was perfect today."
+          },
+          "taken_at": 1765368000,
+          "like_count": 5,
+          "image_versions2": {
+           "candidates": [
+            {
+             "url": "https://scontent.cdninstagram.com/img/1_big.jpg",
+             "width": 1080,
+             "height": 1350
+            },
+            {
+             "url": "https://scontent.cdninstagram.com/img/1_small.jpg",
+             "width": 320,
+             "height": 400
+            }
+           ]
+          },
+          "carousel_media": null,
+          "video_versions": [],
+          "text_post_app_info": {
+           "direct_reply_count": 1,
+           "repost_count": 0,
+           "quote_count": 0,
+           "share_info": {
+            "quoted_post": null,
+            "reposted_post": null
+           },
+           "is_reply": false
+          },
+          "accessibility_caption": "A river at dawn"
+         },
+         "line_type": "line",
+         "should_show_replies_cta": false
+        },
+        {
+         "post": {
+          "pk": "3002",
+          "id": "3002_201",
+          "code": "DAbc002",
+          "user": {
+           "pk": "201",
+           "id": "201",
+           "username": "alice.example",
+           "profile_pic_url": "https://scontent.cdninstagram.com/v/201.jpg",
+           "is_verified": true,
+           "friendship_status": null,
+           "full_name": "Alice Example"
+          },
+          "caption": {
+           "text": "Part two: coffee after."
+          },
+          "taken_at": 1765368060,
+          "like_count": 5,
+          "image_versions2": {
+           "candidates": []
+          },
+          "carousel_media": null,
+          "video_versions": [],
+          "text_post_app_info": {
+           "direct_reply_count": 1,
+           "repost_count": 0,
+           "quote_count": 0,
+           "share_info": {
+            "quoted_post": null,
+            "reposted_post": null
+           },
+           "is_reply": true
+          }
+         },
+         "line_type": "line",
+         "should_show_replies_cta": false
+        }
+       ],
+       "thread_type": "thread"
+      }
+     },
+     "cursor": "c1"
+    },
+    {
+     "node": {
+      "text_post_app_thread": {
+       "id": "t2",
+       "thread_items": [
+        {
+         "post": {
+          "pk": "3004",
+          "id": "3004_202",
+          "code": "DAbc004",
+          "user": {
+           "pk": "202",
+           "id": "202",
+           "username": "bob_sample",
+           "profile_pic_url": "https://scontent.cdninstagram.com/v/202.jpg",
+           "is_verified": false,
+           "friendship_status": null
+          },
+          "caption": null,
+          "taken_at": 1765368000,
+          "like_count": 5,
+          "image_versions2": {
+           "candidates": []
+          },
+          "carousel_media": null,
+          "video_versions": [],
+          "text_post_app_info": {
+           "direct_reply_count": 1,
+           "repost_count": 0,
+           "quote_count": 0,
+           "share_info": {
+            "quoted_post": null,
+            "reposted_post": {
+             "pk": "3003",
+             "id": "3003_203",
+             "code": "DAbc003",
+             "user": {
+              "pk": "203",
+              "id": "203",
+              "username": "carol.test",
+              "profile_pic_url": "https://scontent.cdninstagram.com/v/203.jpg",
+              "is_verified": false,
+              "friendship_status": null
+             },
+             "caption": {
+              "text": "An original idea worth sharing"
+             },
+             "taken_at": 1765300000,
+             "like_count": 5,
+             "image_versions2": {
+              "candidates": []
+             },
+             "carousel_media": null,
+             "video_versions": [],
+             "text_post_app_info": {
+              "direct_reply_count": 1,
+              "repost_count": 0,
+              "quote_count": 0,
+              "share_info": {
+               "quoted_post": null,
+               "reposted_post": null
+              },
+              "is_reply": false
+             }
+            }
+           },
+           "is_reply": false
+          }
+         },
+         "line_type": "line",
+         "should_show_replies_cta": false
+        }
+       ]
+      }
+     }
+    },
+    {
+     "node": {
+      "text_post_app_thread": {
+       "id": "t3",
+       "thread_items": [
+        {
+         "post": {
+          "pk": "3006",
+          "id": "3006_203",
+          "code": "DAbc006",
+          "user": {
+           "pk": "203",
+           "id": "203",
+           "username": "carol.test",
+           "profile_pic_url": "https://scontent.cdninstagram.com/v/203.jpg",
+           "is_verified": false,
+           "friendship_status": null
+          },
+          "caption": {
+           "text": "Agreed with this"
+          },
+          "taken_at": 1765368000,
+          "like_count": 5,
+          "image_versions2": {
+           "candidates": []
+          },
+          "carousel_media": [
+           {
+            "image_versions2": {
+             "candidates": [
+              {
+               "url": "https://scontent.cdninstagram.com/img/c1.jpg"
+              }
+             ]
+            }
+           },
+           {
+            "image_versions2": {
+             "candidates": [
+              {
+               "url": "https://scontent.cdninstagram.com/img/c2.jpg"
+              }
+             ]
+            },
+            "video_versions": [
+             {
+              "url": "https://video.cdninstagram.com/v.mp4"
+             }
+            ]
+           }
+          ],
+          "video_versions": [],
+          "text_post_app_info": {
+           "direct_reply_count": 1,
+           "repost_count": 0,
+           "quote_count": 0,
+           "share_info": {
+            "quoted_post": {
+             "pk": "3005",
+             "id": "3005_202",
+             "code": "DAbc005",
+             "user": {
+              "pk": "202",
+              "id": "202",
+              "username": "bob_sample",
+              "profile_pic_url": "https://scontent.cdninstagram.com/v/202.jpg",
+              "is_verified": false,
+              "friendship_status": null
+             },
+             "caption": {
+              "text": "The quoted one"
+             },
+             "taken_at": 1765368000,
+             "like_count": 5,
+             "image_versions2": {
+              "candidates": []
+             },
+             "carousel_media": null,
+             "video_versions": [],
+             "text_post_app_info": {
+              "direct_reply_count": 1,
+              "repost_count": 0,
+              "quote_count": 0,
+              "share_info": {
+               "quoted_post": null,
+               "reposted_post": null
+              },
+              "is_reply": false
+             }
+            },
+            "reposted_post": null
+           },
+           "is_reply": false
+          }
+         },
+         "line_type": "line",
+         "should_show_replies_cta": false
+        }
+       ]
+      }
+     }
+    },
+    {
+     "node": {
+      "text_post_app_thread": {
+       "id": "t4",
+       "thread_items": [
+        {
+         "post": {
+          "pk": "3999",
+          "caption": {
+           "text": "no user"
+          }
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "node": {
+      "suggested_users": {
+       "users": [
+        {
+         "pk": "204",
+         "id": "204",
+         "username": "dave",
+         "profile_pic_url": "https://scontent.cdninstagram.com/v/204.jpg",
+         "is_verified": false,
+         "friendship_status": null
+        }
+       ]
+      }
+     }
+    }
+   ],
+   "page_info": {
+    "has_next_page": true,
+    "end_cursor": "xyz"
+   }
+  }
+ },
+ "extensions": {
+  "is_final": true
+ }
+}

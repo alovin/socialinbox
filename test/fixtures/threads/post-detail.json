@@ -1,0 +1,184 @@
+{
+ "data": {
+  "data": {
+   "containing_thread": {
+    "id": "t1",
+    "thread_items": [
+     {
+      "post": {
+       "pk": "3001",
+       "id": "3001_201",
+       "code": "DAbc001",
+       "user": {
+        "pk": "201",
+        "id": "201",
+        "username": "alice.example",
+        "profile_pic_url": "https://scontent.cdninstagram.com/v/201.jpg",
+        "is_verified": true,
+        "friendship_status": null,
+        "full_name": "Alice Example"
+       },
+       "caption": {
+        "text": "Morning walk by the river\nThe light was perfect today."
+       },
+       "taken_at": 1765368000,
+       "like_count": 5,
+       "image_versions2": {
+        "candidates": [
+         {
+          "url": "https://scontent.cdninstagram.com/img/1_big.jpg",
+          "width": 1080,
+          "height": 1350
+         },
+         {
+          "url": "https://scontent.cdninstagram.com/img/1_small.jpg",
+          "width": 320,
+          "height": 400
+         }
+        ]
+       },
+       "carousel_media": null,
+       "video_versions": [],
+       "text_post_app_info": {
+        "direct_reply_count": 1,
+        "repost_count": 0,
+        "quote_count": 0,
+        "share_info": {
+         "quoted_post": null,
+         "reposted_post": null
+        },
+        "is_reply": false
+       },
+       "accessibility_caption": "A river at dawn"
+      },
+      "line_type": "line",
+      "should_show_replies_cta": false
+     },
+     {
+      "post": {
+       "pk": "3002",
+       "id": "3002_201",
+       "code": "DAbc002",
+       "user": {
+        "pk": "201",
+        "id": "201",
+        "username": "alice.example",
+        "profile_pic_url": "https://scontent.cdninstagram.com/v/201.jpg",
+        "is_verified": true,
+        "friendship_status": null,
+        "full_name": "Alice Example"
+       },
+       "caption": {
+        "text": "Part two: coffee after."
+       },
+       "taken_at": 1765368060,
+       "like_count": 5,
+       "image_versions2": {
+        "candidates": []
+       },
+       "carousel_media": null,
+       "video_versions": [],
+       "text_post_app_info": {
+        "direct_reply_count": 1,
+        "repost_count": 0,
+        "quote_count": 0,
+        "share_info": {
+         "quoted_post": null,
+         "reposted_post": null
+        },
+        "is_reply": true
+       }
+      },
+      "line_type": "line",
+      "should_show_replies_cta": false
+     }
+    ]
+   },
+   "reply_threads": [
+    {
+     "id": "t9",
+     "thread_items": [
+      {
+       "post": {
+        "pk": "3010",
+        "id": "3010_202",
+        "code": "DAbc010",
+        "user": {
+         "pk": "202",
+         "id": "202",
+         "username": "bob_sample",
+         "profile_pic_url": "https://scontent.cdninstagram.com/v/202.jpg",
+         "is_verified": false,
+         "friendship_status": null
+        },
+        "caption": {
+         "text": "@alice.example Beautiful shot!"
+        },
+        "taken_at": 1765368300,
+        "like_count": 5,
+        "image_versions2": {
+         "candidates": []
+        },
+        "carousel_media": null,
+        "video_versions": [],
+        "text_post_app_info": {
+         "direct_reply_count": 1,
+         "repost_count": 0,
+         "quote_count": 0,
+         "share_info": {
+          "quoted_post": null,
+          "reposted_post": null
+         },
+         "is_reply": true
+        }
+       },
+       "line_type": "line",
+       "should_show_replies_cta": false
+      },
+      {
+       "post": {
+        "pk": "3011",
+        "id": "3011_201",
+        "code": "DAbc011",
+        "user": {
+         "pk": "201",
+         "id": "201",
+         "username": "alice.example",
+         "profile_pic_url": "https://scontent.cdninstagram.com/v/201.jpg",
+         "is_verified": true,
+         "friendship_status": null,
+         "full_name": "Alice Example"
+        },
+        "caption": {
+         "text": "@bob_sample thank you!"
+        },
+        "taken_at": 1765368400,
+        "like_count": 5,
+        "image_versions2": {
+         "candidates": []
+        },
+        "carousel_media": null,
+        "video_versions": [],
+        "text_post_app_info": {
+         "direct_reply_count": 1,
+         "repost_count": 0,
+         "quote_count": 0,
+         "share_info": {
+          "quoted_post": null,
+          "reposted_post": null
+         },
+         "is_reply": true
+        }
+       },
+       "line_type": "line",
+       "should_show_replies_cta": false
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "extensions": {
+  "is_final": true
+ }
+}

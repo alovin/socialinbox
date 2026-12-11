@@ -14,10 +14,31 @@ export function navigateSpa(path: string, doc: Document = document): void {
   window.dispatchEvent(new PopStateEvent('popstate', { state: history.state }));
 }
 
-/** Scroll the real page to its end so its infinite scroll fetches more. */
+/**
+ * Scroll the real page to its end so its infinite scroll fetches more.
+ * Some sites scroll an inner element instead of the window; find it.
+ */
 export function scrollPageToEnd(): void {
-  const el = document.scrollingElement ?? document.documentElement;
-  window.scrollTo(0, el.scrollHeight);
+  const root = document.scrollingElement ?? document.documentElement;
+  if (root.scrollHeight > window.innerHeight + 10) {
+    window.scrollTo(0, root.scrollHeight);
+    return;
+  }
+  const inner = findScroller(document.body);
+  if (inner) inner.scrollTop = inner.scrollHeight;
+}
+
+function findScroller(start: Element | null): HTMLElement | undefined {
+  if (!start) return undefined;
+  const walker = document.createTreeWalker(start, NodeFilter.SHOW_ELEMENT);
+  let best: HTMLElement | undefined;
+  for (let i = 0, n = walker.nextNode(); n && i < 3000; i++, n = walker.nextNode()) {
+    const el = n as HTMLElement;
+    if (el.id === 'socialinbox-root' || el.scrollHeight <= el.clientHeight + 100) continue;
+    const oy = getComputedStyle(el).overflowY;
+    if ((oy === 'auto' || oy === 'scroll') && (!best || el.scrollHeight > best.scrollHeight)) best = el;
+  }
+  return best;
 }
 
 function cssEscape(s: string): string {
