@@ -1,0 +1,620 @@
+{
+ "data": {
+  "home": {
+   "home_timeline_urt": {
+    "instructions": [
+     {
+      "type": "TimelineAddEntries",
+      "entries": [
+       {
+        "entryId": "tweet-1",
+        "sortIndex": "1",
+        "content": {
+         "entryType": "TimelineTimelineItem",
+         "__typename": "TimelineTimelineItem",
+         "itemContent": {
+          "itemType": "TimelineTweet",
+          "__typename": "TimelineTweet",
+          "tweet_results": {
+           "result": {
+            "__typename": "Tweet",
+            "rest_id": "1866000000000000001",
+            "core": {
+             "user_results": {
+              "result": {
+               "__typename": "User",
+               "rest_id": "101",
+               "is_blue_verified": true,
+               "core": {
+                "name": "Alice Example",
+                "screen_name": "alice_ex",
+                "created_at": "Mon Jan 01 00:00:00 +0000 2018"
+               },
+               "avatar": {
+                "image_url": "https://pbs.twimg.com/profile_images/101/a_normal.jpg"
+               },
+               "legacy": {
+                "followers_count": 10
+               }
+              }
+             }
+            },
+            "legacy": {
+             "id_str": "1866000000000000001",
+             "full_text": "Sunset over the bay &amp; the bridge https://t.co/link1 https://t.co/media1",
+             "created_at": "Wed Dec 10 12:00:00 +0000 2026",
+             "conversation_id_str": "1866000000000000001",
+             "display_text_range": [
+              0,
+              55
+             ],
+             "favorite_count": 12,
+             "retweet_count": 3,
+             "reply_count": 2,
+             "quote_count": 0,
+             "entities": {
+              "urls": [
+               {
+                "url": "https://t.co/link1",
+                "expanded_url": "https://example.com/photos",
+                "display_url": "example.com/photos"
+               }
+              ],
+              "media": [
+               {
+                "url": "https://t.co/media1",
+                "type": "photo",
+                "media_url_https": "https://pbs.twimg.com/media/p1.jpg"
+               }
+              ]
+             },
+             "user_id_str": "101",
+             "extended_entities": {
+              "media": [
+               {
+                "url": "https://t.co/media1",
+                "type": "photo",
+                "media_url_https": "https://pbs.twimg.com/media/p1.jpg",
+                "ext_alt_text": "A sunset"
+               },
+               {
+                "url": "https://t.co/media1",
+                "type": "video",
+                "media_url_https": "https://pbs.twimg.com/media/v1.jpg"
+               }
+              ]
+             }
+            },
+            "views": {
+             "count": "1500",
+             "state": "EnabledWithCount"
+            }
+           }
+          },
+          "tweetDisplayType": "Tweet"
+         }
+        }
+       },
+       {
+        "entryId": "tweet-2",
+        "sortIndex": "2",
+        "content": {
+         "entryType": "TimelineTimelineItem",
+         "__typename": "TimelineTimelineItem",
+         "itemContent": {
+          "itemType": "TimelineTweet",
+          "__typename": "TimelineTweet",
+          "tweet_results": {
+           "result": {
+            "__typename": "Tweet",
+            "rest_id": "1866000000000000002",
+            "core": {
+             "user_results": {
+              "result": {
+               "__typename": "User",
+               "rest_id": "102",
+               "is_blue_verified": false,
+               "legacy": {
+                "name": "Bob Sample",
+                "screen_name": "bobsample",
+                "profile_image_url_https": "https://pbs.twimg.com/profile_images/102/b_normal.jpg"
+               }
+              }
+             }
+            },
+            "legacy": {
+             "id_str": "1866000000000000002",
+             "full_text": "RT @carol_t: Original thought from Carol",
+             "created_at": "Wed Dec 10 12:00:00 +0000 2026",
+             "conversation_id_str": "1866000000000000002",
+             "display_text_range": [
+              0,
+              40
+             ],
+             "favorite_count": 12,
+             "retweet_count": 3,
+             "reply_count": 2,
+             "quote_count": 0,
+             "entities": {
+              "urls": [],
+              "hashtags": []
+             },
+             "user_id_str": "102",
+             "retweeted_status_result": {
+              "result": {
+               "__typename": "Tweet",
+               "rest_id": "1865000000000000009",
+               "core": {
+                "user_results": {
+                 "result": {
+                  "__typename": "User",
+                  "rest_id": "103",
+                  "is_blue_verified": false,
+                  "core": {
+                   "name": "Carol Test",
+                   "screen_name": "carol_t",
+                   "created_at": "Mon Jan 01 00:00:00 +0000 2018"
+                  },
+                  "avatar": {
+                   "image_url": "https://pbs.twimg.com/profile_images/103/a_normal.jpg"
+                  },
+                  "legacy": {
+                   "followers_count": 10
+                  }
+                 }
+                }
+               },
+               "legacy": {
+                "id_str": "1865000000000000009",
+                "full_text": "Original thought from Carol",
+                "created_at": "Tue Dec 09 08:30:00 +0000 2026",
+                "conversation_id_str": "1865000000000000009",
+                "display_text_range": [
+                 0,
+                 27
+                ],
+                "favorite_count": 12,
+                "retweet_count": 3,
+                "reply_count": 2,
+                "quote_count": 0,
+                "entities": {
+                 "urls": [],
+                 "hashtags": []
+                },
+                "user_id_str": "103"
+               },
+               "views": {
+                "count": "1500",
+                "state": "EnabledWithCount"
+               }
+              }
+             }
+            },
+            "views": {
+             "count": "1500",
+             "state": "EnabledWithCount"
+            }
+           }
+          },
+          "tweetDisplayType": "Tweet"
+         }
+        }
+       },
+       {
+        "entryId": "tweet-3",
+        "sortIndex": "3",
+        "content": {
+         "entryType": "TimelineTimelineItem",
+         "__typename": "TimelineTimelineItem",
+         "itemContent": {
+          "itemType": "TimelineTweet",
+          "__typename": "TimelineTweet",
+          "tweet_results": {
+           "result": {
+            "__typename": "Tweet",
+            "rest_id": "1866000000000000003",
+            "core": {
+             "user_results": {
+              "result": {
+               "__typename": "User",
+               "rest_id": "102",
+               "is_blue_verified": false,
+               "legacy": {
+                "name": "Bob Sample",
+                "screen_name": "bobsample",
+                "profile_image_url_https": "https://pbs.twimg.com/profile_images/102/b_normal.jpg"
+               }
+              }
+             }
+            },
+            "legacy": {
+             "id_str": "1866000000000000003",
+             "full_text": "Buy our product now!",
+             "created_at": "Wed Dec 10 12:00:00 +0000 2026",
+             "conversation_id_str": "1866000000000000003",
+             "display_text_range": [
+              0,
+              20
+             ],
+             "favorite_count": 12,
+             "retweet_count": 3,
+             "reply_count": 2,
+             "quote_count": 0,
+             "entities": {
+              "urls": [],
+              "hashtags": []
+             },
+             "user_id_str": "102"
+            },
+            "views": {
+             "count": "1500",
+             "state": "EnabledWithCount"
+            }
+           }
+          },
+          "tweetDisplayType": "Tweet",
+          "promotedMetadata": {
+           "advertiser_results": {}
+          }
+         }
+        }
+       },
+       {
+        "entryId": "tweet-4",
+        "sortIndex": "4",
+        "content": {
+         "entryType": "TimelineTimelineItem",
+         "__typename": "TimelineTimelineItem",
+         "itemContent": {
+          "itemType": "TimelineTweet",
+          "__typename": "TimelineTweet",
+          "tweet_results": {
+           "result": {
+            "__typename": "TweetWithVisibilityResults",
+            "tweet": {
+             "__typename": "Tweet",
+             "rest_id": "1866000000000000004",
+             "core": {
+              "user_results": {
+               "result": {
+                "__typename": "User",
+                "rest_id": "103",
+                "is_blue_verified": false,
+                "core": {
+                 "name": "Carol Test",
+                 "screen_name": "carol_t",
+                 "created_at": "Mon Jan 01 00:00:00 +0000 2018"
+                },
+                "avatar": {
+                 "image_url": "https://pbs.twimg.com/profile_images/103/a_normal.jpg"
+                },
+                "legacy": {
+                 "followers_count": 10
+                }
+               }
+              }
+             },
+             "legacy": {
+              "id_str": "1866000000000000004",
+              "full_text": "Limited visibility post",
+              "created_at": "Wed Dec 10 12:00:00 +0000 2026",
+              "conversation_id_str": "1866000000000000004",
+              "display_text_range": [
+               0,
+               23
+              ],
+              "favorite_count": 12,
+              "retweet_count": 3,
+              "reply_count": 2,
+              "quote_count": 0,
+              "entities": {
+               "urls": [],
+               "hashtags": []
+              },
+              "user_id_str": "103"
+             },
+             "views": {
+              "count": "1500",
+              "state": "EnabledWithCount"
+             }
+            }
+           }
+          },
+          "tweetDisplayType": "Tweet"
+         }
+        }
+       },
+       {
+        "entryId": "tweet-x",
+        "content": {
+         "itemContent": {
+          "tweet_results": {
+           "result": {
+            "__typename": "TweetTombstone",
+            "tombstone": {
+             "text": {
+              "text": "This Post is unavailable."
+             }
+            }
+           }
+          }
+         }
+        }
+       },
+       {
+        "entryId": "tweet-5",
+        "sortIndex": "5",
+        "content": {
+         "entryType": "TimelineTimelineItem",
+         "__typename": "TimelineTimelineItem",
+         "itemContent": {
+          "itemType": "TimelineTweet",
+          "__typename": "TimelineTweet",
+          "tweet_results": {
+           "result": {
+            "__typename": "Tweet",
+            "rest_id": "1866000000000000005",
+            "core": {
+             "user_results": {
+              "result": {
+               "__typename": "User",
+               "rest_id": "101",
+               "is_blue_verified": true,
+               "core": {
+                "name": "Alice Example",
+                "screen_name": "alice_ex",
+                "created_at": "Mon Jan 01 00:00:00 +0000 2018"
+               },
+               "avatar": {
+                "image_url": "https://pbs.twimg.com/profile_images/101/a_normal.jpg"
+               },
+               "legacy": {
+                "followers_count": 10
+               }
+              }
+             }
+            },
+            "legacy": {
+             "id_str": "1866000000000000005",
+             "full_text": "A long note tweet that is truncated in full_text\u2026",
+             "created_at": "Wed Dec 10 12:00:00 +0000 2026",
+             "conversation_id_str": "1866000000000000005",
+             "display_text_range": [
+              0,
+              49
+             ],
+             "favorite_count": 12,
+             "retweet_count": 3,
+             "reply_count": 2,
+             "quote_count": 0,
+             "entities": {
+              "urls": [],
+              "hashtags": []
+             },
+             "user_id_str": "101"
+            },
+            "views": {
+             "count": "1500",
+             "state": "EnabledWithCount"
+            },
+            "note_tweet": {
+             "is_expandable": true,
+             "note_tweet_results": {
+              "result": {
+               "text": "A long note tweet that is not truncated.\n\nIt has a second paragraph with the rest."
+              }
+             }
+            }
+           }
+          },
+          "tweetDisplayType": "Tweet"
+         }
+        }
+       },
+       {
+        "entryId": "tweet-6",
+        "sortIndex": "6",
+        "content": {
+         "entryType": "TimelineTimelineItem",
+         "__typename": "TimelineTimelineItem",
+         "itemContent": {
+          "itemType": "TimelineTweet",
+          "__typename": "TimelineTweet",
+          "tweet_results": {
+           "result": {
+            "__typename": "Tweet",
+            "rest_id": "1866000000000000006",
+            "core": {
+             "user_results": {
+              "result": {
+               "__typename": "User",
+               "rest_id": "103",
+               "is_blue_verified": false,
+               "core": {
+                "name": "Carol Test",
+                "screen_name": "carol_t",
+                "created_at": "Mon Jan 01 00:00:00 +0000 2018"
+               },
+               "avatar": {
+                "image_url": "https://pbs.twimg.com/profile_images/103/a_normal.jpg"
+               },
+               "legacy": {
+                "followers_count": 10
+               }
+              }
+             }
+            },
+            "legacy": {
+             "id_str": "1866000000000000006",
+             "full_text": "This, exactly.",
+             "created_at": "Wed Dec 10 12:00:00 +0000 2026",
+             "conversation_id_str": "1866000000000000006",
+             "display_text_range": [
+              0,
+              14
+             ],
+             "favorite_count": 12,
+             "retweet_count": 3,
+             "reply_count": 2,
+             "quote_count": 0,
+             "entities": {
+              "urls": [],
+              "hashtags": []
+             },
+             "user_id_str": "103"
+            },
+            "views": {
+             "count": "1500",
+             "state": "EnabledWithCount"
+            },
+            "quoted_status_result": {
+             "result": {
+              "__typename": "Tweet",
+              "rest_id": "1864000000000000007",
+              "core": {
+               "user_results": {
+                "result": {
+                 "__typename": "User",
+                 "rest_id": "102",
+                 "is_blue_verified": false,
+                 "legacy": {
+                  "name": "Bob Sample",
+                  "screen_name": "bobsample",
+                  "profile_image_url_https": "https://pbs.twimg.com/profile_images/102/b_normal.jpg"
+                 }
+                }
+               }
+              },
+              "legacy": {
+               "id_str": "1864000000000000007",
+               "full_text": "Quoted post body",
+               "created_at": "Wed Dec 10 12:00:00 +0000 2026",
+               "conversation_id_str": "1864000000000000007",
+               "display_text_range": [
+                0,
+                16
+               ],
+               "favorite_count": 12,
+               "retweet_count": 3,
+               "reply_count": 2,
+               "quote_count": 0,
+               "entities": {
+                "urls": [],
+                "hashtags": []
+               },
+               "user_id_str": "102"
+              },
+              "views": {
+               "count": "1500",
+               "state": "EnabledWithCount"
+              }
+             }
+            }
+           }
+          },
+          "tweetDisplayType": "Tweet"
+         }
+        }
+       },
+       {
+        "entryId": "tweet-8",
+        "sortIndex": "8",
+        "content": {
+         "entryType": "TimelineTimelineItem",
+         "__typename": "TimelineTimelineItem",
+         "itemContent": {
+          "itemType": "TimelineTweet",
+          "__typename": "TimelineTweet",
+          "tweet_results": {
+           "result": {
+            "__typename": "Tweet",
+            "rest_id": "1866000000000000008",
+            "core": {
+             "user_results": {
+              "result": {
+               "__typename": "User",
+               "rest_id": "102",
+               "is_blue_verified": false,
+               "legacy": {
+                "name": "Bob Sample",
+                "screen_name": "bobsample",
+                "profile_image_url_https": "https://pbs.twimg.com/profile_images/102/b_normal.jpg"
+               }
+              }
+             }
+            },
+            "legacy": {
+             "id_str": "1866000000000000008",
+             "full_text": "Missing date",
+             "created_at": "garbage",
+             "conversation_id_str": "1866000000000000008",
+             "display_text_range": [
+              0,
+              12
+             ],
+             "favorite_count": 12,
+             "retweet_count": 3,
+             "reply_count": 2,
+             "quote_count": 0,
+             "entities": {
+              "urls": [],
+              "hashtags": []
+             },
+             "user_id_str": "102"
+            },
+            "views": {
+             "count": "1500",
+             "state": "EnabledWithCount"
+            }
+           }
+          },
+          "tweetDisplayType": "Tweet"
+         }
+        }
+       },
+       {
+        "entryId": "who-to-follow-1",
+        "content": {
+         "items": [
+          {
+           "item": {
+            "itemContent": {
+             "user_results": {
+              "result": {
+               "__typename": "User",
+               "rest_id": "103",
+               "is_blue_verified": false,
+               "core": {
+                "name": "Carol Test",
+                "screen_name": "carol_t",
+                "created_at": "Mon Jan 01 00:00:00 +0000 2018"
+               },
+               "avatar": {
+                "image_url": "https://pbs.twimg.com/profile_images/103/a_normal.jpg"
+               },
+               "legacy": {
+                "followers_count": 10
+               }
+              }
+             }
+            }
+           }
+          }
+         ]
+        }
+       },
+       {
+        "entryId": "cursor-bottom-1",
+        "content": {
+         "entryType": "TimelineTimelineCursor",
+         "value": "abc",
+         "cursorType": "Bottom"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  }
+ }
+}

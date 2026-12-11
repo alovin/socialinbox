@@ -28,7 +28,7 @@ Each step is one commit.
 | 2 | Tooling: TypeScript, esbuild build, Vitest, MV3 manifest | done |
 | 3 | Core: normalized model, post store, adapter/theme contracts, settings, email mapping | done |
 | 4 | Network bridge: main-world `fetch`/XHR interceptor with replay buffer | done |
-| 5 | X source adapter + fixtures + tests | todo |
+| 5 | X source adapter + fixtures + tests | done |
 | 6 | Gmail-style theme | todo |
 | 7 | Content controller (overlay, boss key, tab disguise) + popup settings | todo |
 | 8 | Outlook-style theme | todo |

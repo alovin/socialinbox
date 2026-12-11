@@ -24,8 +24,8 @@ export interface SourceAdapter {
   /** Ask the real site for older posts (usually by scrolling it). */
   loadMore(): void;
   /**
-   * The conversation the real site is currently showing, if any, read from
-   * the URL. Lets a page load on a post's URL open straight into that thread.
+   * The post the real site is showing, if its URL is a post page. Lets a page
+   * opened on a post's URL go straight into that thread.
    */
-  currentThread?(location: Location): string | undefined;
+  currentPostId?(location: Location): string | undefined;
 }
