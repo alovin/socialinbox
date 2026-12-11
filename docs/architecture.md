@@ -35,6 +35,11 @@ Parsers are pure functions of JSON and are unit tested against fixtures.
 **The store** (`src/core/store.ts`) deduplicates posts by id, remembers
 which posts belong in the inbox (timeline posts) and notifies subscribers.
 
+The inbox keeps **the site's own order**, not newest-first. This is a
+deliberate product decision: the feed's ranking is what the user expects to
+read, and older posts loaded by infinite scroll always appear at the bottom
+instead of being inserted mid-list. Do not sort the inbox by date.
+
 **Themes** (`src/themes/<id>/`) know one look. A theme gets a `ShadowRoot`
 and a set of `ViewActions` on `mount`, and a `ViewModel` on every `update`.
 Themes never talk to adapters or the page directly. Most themes extend
