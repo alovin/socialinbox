@@ -26,7 +26,7 @@ Each step is one commit.
 |---|------|--------|
 | 1 | Project docs: `AGENTS.md`, `docs/` (plan, architecture) | done |
 | 2 | Tooling: TypeScript, esbuild build, Vitest, MV3 manifest | done |
-| 3 | Core: normalized model, post store, adapter/theme contracts, registry, email mapping | todo |
+| 3 | Core: normalized model, post store, adapter/theme contracts, settings, email mapping | done |
 | 4 | Network bridge: main-world `fetch`/XHR interceptor with replay buffer | todo |
 | 5 | X source adapter + fixtures + tests | todo |
 | 6 | Gmail-style theme | todo |

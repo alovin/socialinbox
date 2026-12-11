@@ -1,0 +1,39 @@
+import { describe, expect, it } from 'vitest';
+import { initials, relative, shortDate, snippetOf, subjectOf } from '../src/core/email';
+import { makePost } from './helpers';
+
+describe('email mapping', () => {
+  it('uses the first line as the subject and the rest as the snippet', () => {
+    const p = makePost({ text: 'Big news today\n\nWe shipped the thing.\nMore soon.' });
+    expect(subjectOf(p)).toBe('Big news today');
+    expect(snippetOf(p)).toBe('We shipped the thing. More soon.');
+  });
+
+  it('truncates long first lines and continues in the snippet', () => {
+    const long = 'word '.repeat(40).trim();
+    const p = makePost({ text: long });
+    const subject = subjectOf(p);
+    expect(subject.endsWith('…')).toBe(true);
+    expect([...subject].length).toBeLessThanOrEqual(90);
+    expect(snippetOf(p).length).toBeGreaterThan(0);
+  });
+
+  it('describes media-only posts', () => {
+    const p = makePost({ text: '', media: [{ type: 'image', url: 'x' }] });
+    expect(subjectOf(p)).toBe('Photo from Ada Lovelace');
+  });
+
+  it('formats dates like a mail client', () => {
+    const now = new Date(2026, 11, 11, 18, 0).getTime();
+    expect(shortDate(new Date(2026, 11, 11, 9, 5).getTime(), now)).toMatch(/9:05/);
+    expect(shortDate(new Date(2026, 2, 3).getTime(), now)).toMatch(/3/);
+    expect(relative(now - 2 * 3600_000, now)).toBe('2 hours ago');
+    expect(relative(now - 1000, now)).toBe('just now');
+  });
+
+  it('makes initials', () => {
+    expect(initials('Ada Lovelace')).toBe('AL');
+    expect(initials('ada')).toBe('A');
+    expect(initials('')).toBe('?');
+  });
+});

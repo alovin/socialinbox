@@ -1,0 +1,108 @@
+// How a post is presented as an email. Shared by every theme so they agree.
+import type { Post } from './model';
+
+const SUBJECT_MAX = 90;
+
+/** The first line of the post, trimmed to a subject-like length. */
+export function subjectOf(post: Post): string {
+  const text = cleanText(post.text);
+  if (!text) return post.media.length ? `${mediaLabel(post)} from ${post.author.name}` : '(no subject)';
+  const firstLine = text.split('\n').find((l) => l.trim())?.trim() ?? '';
+  return truncate(firstLine, SUBJECT_MAX);
+}
+
+/** The rest of the post after the subject, on one line. */
+export function snippetOf(post: Post): string {
+  const text = cleanText(post.text);
+  const subject = subjectOf(post);
+  let rest = text.startsWith(subject) ? text.slice(subject.length) : text;
+  if (subject.endsWith('…')) rest = text.slice(subject.length - 1);
+  return rest.replace(/\s+/g, ' ').trim();
+}
+
+/** Label for the inbox date column, in the style of webmail clients. */
+export function shortDate(ts: number, now: number = Date.now()): string {
+  const d = new Date(ts);
+  const n = new Date(now);
+  if (sameDay(d, n)) return d.toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' });
+  if (d.getFullYear() === n.getFullYear()) {
+    return d.toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
+  }
+  return d.toLocaleDateString(undefined, { year: '2-digit', month: 'numeric', day: 'numeric' });
+}
+
+/** Full timestamp for the message header, e.g. "Tue, Dec 9, 2026, 3:04 PM (2 hours ago)". */
+export function longDate(ts: number, now: number = Date.now()): string {
+  const d = new Date(ts);
+  const abs = d.toLocaleString(undefined, {
+    weekday: 'short',
+    month: 'short',
+    day: 'numeric',
+    year: 'numeric',
+    hour: 'numeric',
+    minute: '2-digit',
+  });
+  return `${abs} (${relative(ts, now)})`;
+}
+
+export function relative(ts: number, now: number = Date.now()): string {
+  const s = Math.max(0, Math.round((now - ts) / 1000));
+  if (s < 60) return 'just now';
+  const units: [number, string][] = [
+    [60 * 60 * 24 * 365, 'year'],
+    [60 * 60 * 24 * 30, 'month'],
+    [60 * 60 * 24 * 7, 'week'],
+    [60 * 60 * 24, 'day'],
+    [60 * 60, 'hour'],
+    [60, 'minute'],
+  ];
+  for (const [size, name] of units) {
+    if (s >= size) {
+      const v = Math.floor(s / size);
+      return `${v} ${name}${v === 1 ? '' : 's'} ago`;
+    }
+  }
+  return 'just now';
+}
+
+/** "@handle" style address shown next to the sender name. */
+export function addressOf(post: Post): string {
+  return `@${post.author.handle}`;
+}
+
+/** Initials for avatar fallbacks. */
+export function initials(name: string): string {
+  const parts = name.trim().split(/\s+/).filter(Boolean);
+  const chars = parts.length > 1 ? [parts[0]![0], parts[parts.length - 1]![0]] : [...(parts[0] ?? '?')].slice(0, 1);
+  return chars.join('').toUpperCase();
+}
+
+/** A stable colour for a sender, for avatar fallbacks. */
+export function colorFor(key: string): string {
+  let h = 0;
+  for (const c of key) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+  return `hsl(${h % 360} 45% 45%)`;
+}
+
+export function compactNumber(n: number | undefined): string {
+  if (n === undefined) return '';
+  return new Intl.NumberFormat(undefined, { notation: 'compact', maximumFractionDigits: 1 }).format(n);
+}
+
+function mediaLabel(post: Post): string {
+  const kinds = new Set(post.media.map((m) => m.type));
+  if (kinds.has('video')) return 'Video';
+  return post.media.length > 1 ? 'Photos' : 'Photo';
+}
+
+function cleanText(text: string): string {
+  return text.replace(/\r\n?/g, '\n').trim();
+}
+
+function truncate(s: string, max: number): string {
+  return [...s].length > max ? `${[...s].slice(0, max - 1).join('').trimEnd()}…` : s;
+}
+
+function sameDay(a: Date, b: Date): boolean {
+  return a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate();
+}
