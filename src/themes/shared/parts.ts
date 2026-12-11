@@ -5,7 +5,8 @@ import { h, icon, richText } from './dom';
 import { ICONS } from './icons';
 
 export function avatar(author: Author, cls = 'avatar'): HTMLElement {
-  const fallback = h('span', { class: `${cls} ${cls}-fallback`, style: `background:${colorFor(author.handle)}` }, initials(author.name));
+  const base = cls.split(' ')[0];
+  const fallback = h('span', { class: `${cls} ${base}-fallback`, style: `background:${colorFor(author.handle)}` }, initials(author.name));
   if (!author.avatarUrl) return fallback;
   const img = h('img', { class: cls, src: author.avatarUrl, alt: '', referrerpolicy: 'no-referrer', loading: 'lazy' });
   img.addEventListener('error', () => img.replaceWith(fallback), { once: true });

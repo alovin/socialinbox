@@ -5,19 +5,32 @@ const SUBJECT_MAX = 90;
 
 /** The first line of the post, trimmed to a subject-like length. */
 export function subjectOf(post: Post): string {
-  const text = cleanText(post.text);
-  if (!text) return post.media.length ? `${mediaLabel(post)} from ${post.author.name}` : '(no subject)';
-  const firstLine = text.split('\n').find((l) => l.trim())?.trim() ?? '';
-  return truncate(firstLine, SUBJECT_MAX);
+  return split(post).subject;
 }
 
-/** The rest of the post after the subject, on one line. */
+/** What follows the subject, on one line. A cut-off first line continues here. */
 export function snippetOf(post: Post): string {
+  return split(post).rest.replace(/\s+/g, ' ').trim();
+}
+
+function split(post: Post): { subject: string; rest: string } {
   const text = cleanText(post.text);
-  const subject = subjectOf(post);
-  let rest = text.startsWith(subject) ? text.slice(subject.length) : text;
-  if (subject.endsWith('…')) rest = text.slice(subject.length - 1);
-  return rest.replace(/\s+/g, ' ').trim();
+  if (!text) {
+    return { subject: post.media.length ? `${mediaLabel(post)} from ${post.author.name}` : '(no subject)', rest: '' };
+  }
+  const nl = text.indexOf('\n');
+  const first = (nl === -1 ? text : text.slice(0, nl)).trim();
+  const after = nl === -1 ? '' : text.slice(nl + 1);
+  const chars = [...first];
+  if (chars.length <= SUBJECT_MAX) return { subject: first, rest: after };
+  // Cut at a word boundary when there is one reasonably close to the limit.
+  let cut = SUBJECT_MAX - 1;
+  const space = chars.lastIndexOf(' ', cut);
+  if (space > SUBJECT_MAX * 0.6) cut = space;
+  return {
+    subject: `${chars.slice(0, cut).join('').trimEnd()}…`,
+    rest: `${chars.slice(cut).join('').trimStart()} ${after}`,
+  };
 }
 
 /** Label for the inbox date column, in the style of webmail clients. */
@@ -97,10 +110,6 @@ function mediaLabel(post: Post): string {
 
 function cleanText(text: string): string {
   return text.replace(/\r\n?/g, '\n').trim();
-}
-
-function truncate(s: string, max: number): string {
-  return [...s].length > max ? `${[...s].slice(0, max - 1).join('').trimEnd()}…` : s;
 }
 
 function sameDay(a: Date, b: Date): boolean {

@@ -144,7 +144,7 @@ export class GmailStyleTheme extends MailTheme {
         'span',
         { class: 'line' },
         h('span', { class: 'subject' }, subjectOf(post)),
-        h('span', { class: 'snippet' }, ` - ${snippetOf(post) || post.author.handle}`),
+        h('span', { class: 'snippet' }, `\u00a0-\u00a0${snippetOf(post) || `@${post.author.handle}`}`),
         post.media.length ? h('span', { class: 'chips' }, h('span', { class: 'chip' }, icon(ICONS.image, 'icon small'), `${post.media.length} attachment${post.media.length > 1 ? 's' : ''}`)) : null,
       ),
       post.media.length ? icon(ICONS.attach, 'icon clip') : h('span'),

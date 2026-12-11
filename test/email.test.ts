@@ -15,7 +15,8 @@ describe('email mapping', () => {
     const subject = subjectOf(p);
     expect(subject.endsWith('…')).toBe(true);
     expect([...subject].length).toBeLessThanOrEqual(90);
-    expect(snippetOf(p).length).toBeGreaterThan(0);
+    // The snippet picks up exactly where the subject was cut.
+    expect(`${subject.slice(0, -1)} ${snippetOf(p)}`).toBe(long);
   });
 
   it('describes media-only posts', () => {

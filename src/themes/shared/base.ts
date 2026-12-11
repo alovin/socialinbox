@@ -13,6 +13,12 @@ export abstract class MailTheme implements Theme {
   abstract name: string;
   abstract favicon: string;
   protected abstract styles: string;
+  /**
+   * True when the inbox list stays on screen while a thread is open (a
+   * reading pane). The list then keeps its scroll position and infinite
+   * scroll in both views, and the theme renders the thread in updateChrome.
+   */
+  protected splitView = false;
 
   protected root!: ShadowRoot;
   protected actions!: ViewActions;
@@ -27,7 +33,7 @@ export abstract class MailTheme implements Theme {
   private wantMore = true;
   private onScroll = () => {
     const el = this.scroller;
-    if (this.lastView === 'inbox' && el.scrollHeight - el.scrollTop - el.clientHeight < LOAD_MORE_THRESHOLD_PX) {
+    if ((this.splitView || this.lastView === 'inbox') && el.scrollHeight - el.scrollTop - el.clientHeight < LOAD_MORE_THRESHOLD_PX) {
       this.requestMore();
     }
   };
@@ -51,7 +57,7 @@ export abstract class MailTheme implements Theme {
 
   update(vm: ViewModel): void {
     const threadKey = vm.view === 'thread' ? vm.threadRoot?.conversationId : undefined;
-    const switched = vm.view !== this.lastView || threadKey !== this.lastThreadKey;
+    const switched = !this.splitView && (vm.view !== this.lastView || threadKey !== this.lastThreadKey);
     if (switched && this.lastView === 'inbox') this.inboxScroll = this.scroller.scrollTop;
     const keep = this.scroller.scrollTop;
 
@@ -66,7 +72,7 @@ export abstract class MailTheme implements Theme {
     this.lastThreadKey = threadKey;
     this.wantMore = true;
     // If the list does not fill the screen yet, ask for more right away.
-    if (vm.view === 'inbox' && !vm.loading) queueMicrotask(this.onScroll);
+    if ((this.splitView || vm.view === 'inbox') && !vm.loading) queueMicrotask(this.onScroll);
   }
 
   unmount(): void {
