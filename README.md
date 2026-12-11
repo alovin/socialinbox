@@ -36,4 +36,6 @@ turn the disguise off.
 - [Adding a theme](docs/adding-a-theme.md)
 - [Development](docs/development.md)
 
-SocialInbox is not affiliated with Google, Microsoft, Meta or X Corp.
+## License
+
+[MIT](LICENSE). SocialInbox is not affiliated with Google, Microsoft, Meta or X Corp.
