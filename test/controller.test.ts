@@ -1,0 +1,75 @@
+// @vitest-environment jsdom
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import type { SourceAdapter } from '../src/core/adapter';
+import { DEFAULT_SETTINGS } from '../src/core/settings';
+import { PostStore } from '../src/core/store';
+import { Controller } from '../src/content/controller';
+import { makePost } from './helpers';
+
+const frame = () => new Promise((r) => setTimeout(r, 30));
+
+let current: Controller | undefined;
+afterEach(() => current?.destroy());
+
+function setup() {
+  document.title = 'Home / Site';
+  const adapter: SourceAdapter = {
+    id: 't',
+    name: 'Test',
+    matchHost: () => true,
+    capture: () => true,
+    parse: () => [],
+    openThread: vi.fn(),
+    closeThread: vi.fn(),
+    loadMore: vi.fn(),
+  };
+  const store = new PostStore();
+  const controller = new Controller(adapter, store, { ...DEFAULT_SETTINGS });
+  current = controller;
+  const shadow = () => document.getElementById('socialinbox-root')?.shadowRoot;
+  return { adapter, store, controller, shadow };
+}
+
+const bossKey = () =>
+  window.dispatchEvent(new KeyboardEvent('keydown', { code: 'KeyM', altKey: true, shiftKey: true, bubbles: true }));
+
+describe('Controller', () => {
+  it('shows an inbox grouped by conversation and disguises the tab', async () => {
+    const { store, shadow } = setup();
+    store.add([
+      { post: makePost({ id: '1', text: 'First', conversationId: 'c1' }), origin: 'timeline' },
+      { post: makePost({ id: '2', text: 'Second', conversationId: 'c1' }), origin: 'timeline' },
+      { post: makePost({ id: '3', text: 'Third', conversationId: 'c3' }), origin: 'timeline' },
+    ]);
+    await frame();
+    expect(shadow()?.querySelectorAll('[role="listitem"]')).toHaveLength(2);
+    expect(document.title).toBe('Inbox (2) - Mail');
+  });
+
+  it('opens a thread through the adapter and marks it read', async () => {
+    const { store, shadow, adapter } = setup();
+    store.add([{ post: makePost({ id: '1', text: 'Hello thread', conversationId: 'c1' }), origin: 'timeline' }]);
+    await frame();
+    (shadow()!.querySelector('[role="listitem"]') as HTMLElement).click();
+    expect(adapter.openThread).toHaveBeenCalledOnce();
+    expect(shadow()!.querySelectorAll('article')).toHaveLength(1);
+    expect(document.title).toBe('Hello thread - Mail');
+  });
+
+  it('boss key removes the overlay and restores the title, then brings it back', async () => {
+    const { store, shadow } = setup();
+    store.add([{ post: makePost({ id: '1' }), origin: 'timeline' }]);
+    await frame();
+    bossKey();
+    expect(shadow()).toBeUndefined();
+    expect(document.title).toBe('Home / Site');
+    bossKey();
+    expect(shadow()?.querySelectorAll('[role="listitem"]')).toHaveLength(1);
+  });
+
+  it('turns off when disabled in settings', async () => {
+    const { controller, shadow } = setup();
+    controller.setSettings({ enabled: false, themes: {} });
+    expect(shadow()).toBeUndefined();
+  });
+});

@@ -1,1 +1,13 @@
-body { font: 13px system-ui, sans-serif; }
+:root { color-scheme: light dark; }
+body { margin: 0; width: 300px; font: 13px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif; }
+main { padding: 14px 16px 12px; }
+header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+h1 { font-size: 15px; margin: 0; }
+.switch { display: flex; align-items: center; gap: 6px; cursor: pointer; }
+.row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 0; border-top: 1px solid color-mix(in srgb, currentColor 12%, transparent); }
+.row:last-child { border-bottom: 1px solid color-mix(in srgb, currentColor 12%, transparent); }
+select { font: inherit; padding: 3px 4px; min-width: 130px; }
+section.disabled { opacity: .5; pointer-events: none; }
+.hint { margin: 12px 0 0; color: color-mix(in srgb, currentColor 70%, transparent); }
+.hint.small { font-size: 11px; margin-top: 6px; }
+kbd { font: 11px ui-monospace, monospace; padding: 1px 4px; border: 1px solid color-mix(in srgb, currentColor 30%, transparent); border-radius: 3px; }

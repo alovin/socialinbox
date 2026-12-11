@@ -1,0 +1,253 @@
+import type { SourceAdapter } from '../core/adapter';
+import type { Post } from '../core/model';
+import { themeFor, type Settings } from '../core/settings';
+import type { PostStore } from '../core/store';
+import type { InboxRow, Theme, ViewActions, ViewModel } from '../core/theme';
+import { themes } from '../themes';
+
+const HOST_ID = 'socialinbox-root';
+
+/** Owns the overlay: which theme is mounted, inbox vs thread, the boss key and the tab disguise. */
+export class Controller {
+  private host?: HTMLElement;
+  private shadow?: ShadowRoot;
+  private theme?: Theme;
+  private themeId?: string;
+  private visible = true;
+  private view: ViewModel['view'] = 'inbox';
+  private threadPostId?: string;
+  private read = new Set<string>();
+  private frame = 0;
+  private disguise: TabDisguise;
+  private gotData = false;
+  private unsubscribe: () => void;
+
+  constructor(
+    private adapter: SourceAdapter,
+    private store: PostStore,
+    private settings: Settings,
+  ) {
+    this.disguise = new TabDisguise();
+    this.unsubscribe = store.subscribe(() => {
+      this.gotData = true;
+      this.schedule();
+    });
+    const initial = adapter.currentPostId?.(location);
+    if (initial) {
+      this.view = 'thread';
+      this.threadPostId = initial;
+    }
+    window.addEventListener('keydown', this.onKey, true);
+    window.addEventListener('popstate', this.onPopState);
+    this.apply();
+  }
+
+  /** Remove the overlay and every listener. */
+  destroy(): void {
+    this.unsubscribe();
+    window.removeEventListener('keydown', this.onKey, true);
+    window.removeEventListener('popstate', this.onPopState);
+    cancelAnimationFrame(this.frame);
+    this.teardown();
+  }
+
+  setSettings(settings: Settings): void {
+    this.settings = settings;
+    this.apply();
+  }
+
+  /** Mount, unmount or swap the theme to match settings and the boss key. */
+  private apply(): void {
+    const show = this.settings.enabled && this.visible;
+    if (!show) {
+      this.teardown();
+      return;
+    }
+    const wanted = themeFor(this.settings, this.adapter.id);
+    const id = themes[wanted] ? wanted : Object.keys(themes)[0]!;
+    if (this.theme && this.themeId === id) return;
+    this.theme?.unmount();
+    this.ensureHost();
+    this.theme = themes[id]!.create();
+    this.themeId = id;
+    this.theme.mount(this.shadow!, this.actions);
+    this.render();
+  }
+
+  private ensureHost(): void {
+    if (!this.host) {
+      this.host = document.createElement('div');
+      this.host.id = HOST_ID;
+      this.host.style.cssText = 'position:fixed;inset:0;z-index:2147483647;display:block;';
+      this.shadow = this.host.attachShadow({ mode: 'open' });
+      // Keep the site's keyboard shortcuts from reacting to typing in the overlay.
+      for (const type of ['keydown', 'keyup', 'keypress'] as const) {
+        this.host.addEventListener(type, (e) => {
+          if (!isBossKey(e as KeyboardEvent)) e.stopPropagation();
+        });
+      }
+    }
+    if (!this.host.isConnected) document.documentElement.appendChild(this.host);
+    document.documentElement.style.setProperty('scrollbar-width', 'none');
+    this.disguise.start(this.theme?.favicon);
+  }
+
+  private teardown(): void {
+    this.theme?.unmount();
+    this.theme = undefined;
+    this.themeId = undefined;
+    this.host?.remove();
+    document.documentElement.style.removeProperty('scrollbar-width');
+    this.disguise.stop();
+  }
+
+  private schedule(): void {
+    if (this.frame) return;
+    this.frame = requestAnimationFrame(() => {
+      this.frame = 0;
+      this.render();
+    });
+  }
+
+  private render(): void {
+    if (!this.theme) return;
+    // A site can remove nodes it does not know about; put the overlay back.
+    if (this.host && !this.host.isConnected) document.documentElement.appendChild(this.host);
+    const vm = this.viewModel();
+    this.theme.update(vm);
+    this.disguise.start(this.theme.favicon, this.theme.documentTitle(vm));
+  }
+
+  private viewModel(): ViewModel {
+    const inbox = this.rows();
+    const root = this.threadPostId ? this.store.get(this.threadPostId) : undefined;
+    return {
+      sourceName: this.adapter.name,
+      view: this.view,
+      inbox,
+      thread: root ? this.store.conversation(root.conversationId) : [],
+      threadRoot: root,
+      loading: !this.gotData,
+      unreadCount: inbox.filter((r) => r.unread).length,
+    };
+  }
+
+  /** One row per conversation, in the order the site showed them. */
+  private rows(): InboxRow[] {
+    const seen = new Set<string>();
+    const rows: InboxRow[] = [];
+    for (const post of this.store.inbox()) {
+      if (seen.has(post.conversationId)) continue;
+      seen.add(post.conversationId);
+      rows.push({
+        post,
+        count: this.store.conversation(post.conversationId).length,
+        unread: !this.read.has(post.conversationId),
+      });
+    }
+    return rows;
+  }
+
+  private actions: ViewActions = {
+    openPost: (post: Post) => {
+      this.read.add(post.conversationId);
+      this.view = 'thread';
+      this.threadPostId = post.id;
+      this.adapter.openThread(post);
+      this.render();
+    },
+    back: () => {
+      if (this.view === 'thread' && this.adapter.currentPostId?.(location)) this.adapter.closeThread();
+      this.view = 'inbox';
+      this.threadPostId = undefined;
+      this.render();
+    },
+    loadMore: () => this.adapter.loadMore(),
+    showOriginal: () => this.setVisible(false),
+    refresh: () => location.reload(),
+  };
+
+  private setVisible(v: boolean): void {
+    this.visible = v;
+    this.apply();
+  }
+
+  private onKey = (e: KeyboardEvent) => {
+    if (!isBossKey(e) || !this.settings.enabled) return;
+    e.preventDefault();
+    e.stopPropagation();
+    this.setVisible(!this.visible);
+  };
+
+  /** Follow the site when the user uses the browser's back/forward buttons. */
+  private onPopState = () => {
+    const id = this.adapter.currentPostId?.(location);
+    if (id) {
+      this.view = 'thread';
+      this.threadPostId = id;
+    } else {
+      this.view = 'inbox';
+      this.threadPostId = undefined;
+    }
+    this.schedule();
+  };
+}
+
+/** Alt+Shift+M (Option+Shift+M on macOS). */
+export function isBossKey(e: KeyboardEvent): boolean {
+  return e.altKey && e.shiftKey && !e.ctrlKey && !e.metaKey && e.code === 'KeyM';
+}
+
+/** Keeps the tab's title and favicon looking like a mail client, and restores them after. */
+class TabDisguise {
+  private title?: string;
+  private observer?: MutationObserver;
+  private link?: HTMLLinkElement;
+  private originalTitle?: string;
+  private applying = false;
+
+  start(favicon?: string, title?: string): void {
+    if (this.originalTitle === undefined) this.originalTitle = document.title;
+    if (title) this.title = title;
+    if (favicon) this.setFavicon(favicon);
+    this.applyTitle();
+    if (!this.observer) {
+      // Sites rewrite the title and favicon on navigation; put ours back.
+      this.observer = new MutationObserver(() => {
+        if (this.applying) return;
+        this.applyTitle();
+        if (this.link && (this.link.parentNode !== document.head || document.head.lastElementChild !== this.link)) {
+          document.head?.appendChild(this.link);
+        }
+      });
+      // Watch <head> only: watching the whole page would fire on every feed update.
+      this.observer.observe(document.head ?? document.documentElement, { subtree: true, childList: true, characterData: true });
+    }
+  }
+
+  stop(): void {
+    this.observer?.disconnect();
+    this.observer = undefined;
+    this.link?.remove();
+    this.link = undefined;
+    if (this.originalTitle !== undefined) document.title = this.originalTitle;
+    this.originalTitle = undefined;
+    this.title = undefined;
+  }
+
+  private applyTitle(): void {
+    if (!this.title || document.title === this.title) return;
+    this.applying = true;
+    document.title = this.title;
+    queueMicrotask(() => (this.applying = false));
+  }
+
+  private setFavicon(href: string): void {
+    if (!this.link) {
+      this.link = document.createElement('link');
+      this.link.rel = 'icon';
+    }
+    if (this.link.href !== href) this.link.href = href;
+    if (document.head && this.link.parentNode !== document.head) document.head.appendChild(this.link);
+  }
+}
