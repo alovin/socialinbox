@@ -29,8 +29,9 @@ describe('Threads parser: feed', () => {
     expect(parsed.every((p) => p.origin === 'timeline')).toBe(true);
   });
 
-  it('groups a multi-item thread into one conversation', () => {
-    expect(byId('DAbc002').conversationId).toBe('DAbc001');
+  it('groups a multi-item thread into one conversation, keyed by the root pk', () => {
+    expect(byId('DAbc001').conversationId).toBe('3001');
+    expect(byId('DAbc002').conversationId).toBe('3001');
   });
 
   it('reads author, text, date, media, metrics and url', () => {
@@ -66,11 +67,28 @@ describe('Threads parser: feed', () => {
 });
 
 describe('Threads parser: post page', () => {
-  const parsed = parseThreads(URL_, JSON.parse(read('post-detail.json')));
+  it('reads the post sent as data.media', () => {
+    const parsed = parseThreads(URL_, JSON.parse(read('post-page-media.json')));
+    expect(parsed.map((p) => [p.post.id, p.post.conversationId, p.origin])).toEqual([['DRoot01', '5001', 'thread']]);
+    expect(parsed[0]!.post.author.name).toBe('Sam Skater');
+  });
 
-  it('puts the thread and its replies in one conversation', () => {
+  it('reads self-thread and direct replies into the root conversation', () => {
+    const parsed = parseThreads(URL_, JSON.parse(read('post-page-replies.json')));
+    expect(parsed.map((p) => p.post.id)).toEqual(['DSelf02', 'DRep003', 'DRep004', 'DRep005']);
+    expect(parsed.every((p) => p.origin === 'thread' && p.post.conversationId === '5001')).toBe(true);
+    // A quote inside a reply stays attached to it, not a separate message.
+    expect(parsed.find((p) => p.post.id === 'DRep005')!.post.quoted?.text).toBe('quoted inside a reply');
+  });
+
+  it('skips related-post suggestions', () => {
+    expect(parseThreads(URL_, JSON.parse(read('post-page-related.json')))).toEqual([]);
+  });
+
+  it('still reads the older containing_thread/reply_threads shape', () => {
+    const parsed = parseThreads(URL_, JSON.parse(read('post-detail.json')));
     expect(parsed.map((p) => p.post.id)).toEqual(['DAbc001', 'DAbc002', 'DAbc010', 'DAbc011']);
-    expect(parsed.every((p) => p.origin === 'thread' && p.post.conversationId === 'DAbc001')).toBe(true);
+    expect(parsed.every((p) => p.origin === 'thread' && p.post.conversationId === '3001')).toBe(true);
   });
 });
 

@@ -68,7 +68,11 @@ export const fooAdapter: SourceAdapter = {
 
 `openThread` must make the real site load the thread so its replies arrive
 through the interceptor. `NavTracker` clicks the site's own link when it can
-find one, and otherwise pushes the URL and fires `popstate`.
+find one. Feeds unmount posts that scrolled away, so often there is no link;
+then it falls back to pushing the URL and firing `popstate`, or with
+`new NavTracker(home, 'reload')` to loading the post page. Check on the real
+site that the fallback makes the site fetch replies: Threads ignores a
+synthetic `popstate`, so it uses `'reload'`.
 
 Register the adapter in `src/sources/index.ts`.
 

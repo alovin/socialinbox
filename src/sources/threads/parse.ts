@@ -6,8 +6,16 @@ const BASE = 'https://www.threads.com';
 
 /**
  * Threads sends every query to one endpoint, so the payload itself tells us
- * what it is: a post page has `containing_thread`/`reply_threads`; feeds,
- * profiles and search results have lists of `thread_items`.
+ * what it is:
+ * - a post page sends the post as `data.media`, and its replies in another
+ *   response under `media.text_post_app_info.direct_replies` (plus
+ *   `self_thread` and `pinned_replies`);
+ * - older post pages used `containing_thread` / `reply_threads`;
+ * - feeds, profiles and search results have lists of `thread_items`;
+ * - `relatedPosts` are suggestions under a post and are skipped.
+ *
+ * Conversations are keyed by the root post's numeric `pk`, because reply
+ * payloads only name the root by pk, never by its URL code.
  */
 export function parseThreads(_url: string, json: unknown): ParsedPost[] {
   const out: ParsedPost[] = [];
@@ -18,25 +26,64 @@ export function parseThreads(_url: string, json: unknown): ParsedPost[] {
     out.push({ post, origin });
   };
 
-  walk(json, (obj) => {
+  walk(json, (obj, key) => {
+    if (key === 'relatedPosts') return true;
+
     if (isObj(obj.containing_thread) || Array.isArray(obj.reply_threads)) {
       const main = threadItems(obj.containing_thread);
-      const conversationId = main[0]?.id;
-      for (const p of main) push({ ...p, conversationId: conversationId ?? p.id }, 'thread');
+      const conv = main[0]?.pk;
+      for (const p of main) push(withConv(p, conv), 'thread');
       const replies = Array.isArray(obj.reply_threads) ? obj.reply_threads : [];
-      for (const t of replies) {
-        for (const p of threadItems(t)) push({ ...p, conversationId: conversationId ?? p.id }, 'thread');
+      for (const t of replies) for (const p of threadItems(t)) push(withConv(p, conv), 'thread');
+      return true;
+    }
+
+    const info = obj.text_post_app_info;
+    const replyLists = REPLY_KEYS.map((k) => dig(info, k)).filter((v) => v !== undefined && v !== null);
+    if (replyLists.length) {
+      const conv = pkOf(obj);
+      const root = looksLikePost(obj) ? parsePost(obj) : undefined;
+      if (root) push({ ...root, conversationId: conv ?? root.conversationId }, 'thread');
+      for (const list of replyLists) {
+        walk(list, (o) => {
+          if (!looksLikePost(o)) return;
+          const p = parsePost(o);
+          if (p) push({ ...p, conversationId: conv ?? p.conversationId }, 'thread');
+          return true;
+        });
       }
       return true;
     }
+
+    if (key === 'media' && looksLikePost(obj)) {
+      const p = parsePost(obj);
+      if (p) push(p, 'thread');
+      return true;
+    }
+
     if (Array.isArray(obj.thread_items)) {
       const items = threadItems(obj);
-      const conversationId = items[0]?.id;
-      for (const p of items) push({ ...p, conversationId: conversationId ?? p.id }, 'timeline');
+      const conv = items[0]?.pk;
+      for (const p of items) push(withConv(p, conv), 'timeline');
       return true;
     }
   });
   return out;
+}
+
+const REPLY_KEYS = ['self_thread', 'pinned_replies', 'direct_replies'];
+
+function withConv({ post }: { post: Post }, conv: string | undefined): Post {
+  return conv ? { ...post, conversationId: conv } : post;
+}
+
+/** The numeric post id: `pk`, or the part of `id` ("pk_userid") before the underscore. */
+function pkOf(raw: Record<string, unknown>): string | undefined {
+  return str(raw.pk) ?? str(raw.id)?.split('_')[0];
+}
+
+function looksLikePost(o: Record<string, unknown>): boolean {
+  return typeof dig(o, 'user', 'username') === 'string' && (o.code !== undefined || o.pk !== undefined) && o.taken_at !== undefined;
 }
 
 /** Read the feed data Threads embeds in `<script type="application/json">` tags at load. */
@@ -54,10 +101,16 @@ export function scanThreadsDocument(doc: Document): ParsedPost[] {
   return out;
 }
 
-function threadItems(thread: unknown): Post[] {
+function threadItems(thread: unknown): { post: Post; pk: string }[] {
   const items = dig(thread, 'thread_items');
   if (!Array.isArray(items)) return [];
-  return items.map((i) => parsePost(dig(i, 'post'))).filter((p): p is Post => !!p);
+  const out: { post: Post; pk: string }[] = [];
+  for (const i of items) {
+    const raw = dig(i, 'post');
+    const post = parsePost(raw);
+    if (post && isObj(raw)) out.push({ post, pk: pkOf(raw) ?? post.id });
+  }
+  return out;
 }
 
 export function parsePost(raw: unknown, depth = 0): Post | undefined {
@@ -80,7 +133,7 @@ export function parsePost(raw: unknown, depth = 0): Post | undefined {
     author,
     text: (str(dig(raw, 'caption', 'text')) ?? '').trim(),
     createdAt: takenAt ? takenAt * 1000 : 0,
-    conversationId: id,
+    conversationId: pkOf(raw) ?? id,
     media: parseMedia(raw),
     metrics: {
       likes: num(raw.like_count),

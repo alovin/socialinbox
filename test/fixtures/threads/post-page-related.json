@@ -1,0 +1,47 @@
+{
+ "data": {
+  "relatedPosts": {
+   "threads": [
+    {
+     "thread_items": [
+      {
+       "post": {
+        "pk": "6001",
+        "id": "6001_403",
+        "code": "DOther1",
+        "user": {
+         "pk": "403",
+         "id": "403",
+         "username": "fan.two",
+         "profile_pic_url": "https://scontent.cdninstagram.com/v/403.jpg",
+         "is_verified": false
+        },
+        "caption": {
+         "text": "Something unrelated"
+        },
+        "taken_at": 1796900000,
+        "like_count": 3,
+        "image_versions2": {
+         "candidates": []
+        },
+        "video_versions": null,
+        "carousel_media": null,
+        "permalink": "https://www.threads.com/@fan.two/post/DOther1",
+        "text_post_app_info": {
+         "is_reply": false,
+         "direct_reply_count": 0,
+         "repost_count": 0,
+         "share_info": {
+          "quoted_post": null,
+          "reposted_post": null
+         }
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "trending_threads": []
+  }
+ }
+}

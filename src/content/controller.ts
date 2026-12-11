@@ -16,7 +16,7 @@ export class Controller {
   private visible = true;
   private view: ViewModel['view'] = 'inbox';
   private threadPostId?: string;
-  private read = new Set<string>();
+  private read = loadRead();
   private frame = 0;
   private disguise: TabDisguise;
   private gotData = false;
@@ -151,6 +151,7 @@ export class Controller {
   private actions: ViewActions = {
     openPost: (post: Post) => {
       this.read.add(post.conversationId);
+      saveRead(this.read);
       this.view = 'thread';
       this.threadPostId = post.id;
       this.adapter.openThread(post);
@@ -193,6 +194,26 @@ export class Controller {
   };
 }
 
+// Read state lives in the tab's sessionStorage so it survives the page
+// reloads some sources use to open a thread, and is gone when the tab closes.
+const READ_KEY = 'socialinbox:read';
+
+function loadRead(): Set<string> {
+  try {
+    return new Set(JSON.parse(sessionStorage.getItem(READ_KEY) ?? '[]') as string[]);
+  } catch {
+    return new Set();
+  }
+}
+
+function saveRead(read: Set<string>): void {
+  try {
+    sessionStorage.setItem(READ_KEY, JSON.stringify([...read].slice(-500)));
+  } catch {
+    // Storage full or blocked; read state just won't persist.
+  }
+}
+
 /** Alt+Shift+M (Option+Shift+M on macOS). */
 export function isBossKey(e: KeyboardEvent): boolean {
   return e.altKey && e.shiftKey && !e.ctrlKey && !e.metaKey && e.code === 'KeyM';
@@ -215,6 +236,8 @@ class TabDisguise {
       // Sites rewrite the title and favicon on navigation; put ours back.
       this.observer = new MutationObserver(() => {
         if (this.applying) return;
+        // Remember the site's own latest title so hiding the overlay restores it.
+        if (document.title !== this.title) this.originalTitle = document.title;
         this.applyTitle();
         if (this.link && (this.link.parentNode !== document.head || document.head.lastElementChild !== this.link)) {
           document.head?.appendChild(this.link);
@@ -230,7 +253,7 @@ class TabDisguise {
     this.observer = undefined;
     this.link?.remove();
     this.link = undefined;
-    if (this.originalTitle !== undefined) document.title = this.originalTitle;
+    if (this.originalTitle) document.title = this.originalTitle;
     this.originalTitle = undefined;
     this.title = undefined;
   }

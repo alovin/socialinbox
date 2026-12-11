@@ -1,0 +1,246 @@
+{
+ "data": {
+  "media": {
+   "id": "5001_401",
+   "text_post_app_info": {
+    "id": "5001",
+    "self_thread": {
+     "edges": [
+      {
+       "node": {
+        "fetch_token": "x",
+        "posts": {
+         "edges": [
+          {
+           "node": {
+            "pk": "5002",
+            "id": "5002_401",
+            "code": "DSelf02",
+            "user": {
+             "pk": "401",
+             "id": "401",
+             "username": "skater.example",
+             "profile_pic_url": "https://scontent.cdninstagram.com/v/401.jpg",
+             "is_verified": false,
+             "full_name": "Sam Skater"
+            },
+            "caption": {
+             "text": "Tracking it from far away"
+            },
+            "taken_at": 1796990100,
+            "like_count": 3,
+            "image_versions2": {
+             "candidates": []
+            },
+            "video_versions": null,
+            "carousel_media": null,
+            "permalink": "https://www.threads.com/@skater.example/post/DSelf02",
+            "text_post_app_info": {
+             "is_reply": true,
+             "direct_reply_count": 0,
+             "repost_count": 0,
+             "share_info": {
+              "quoted_post": null,
+              "reposted_post": null
+             },
+             "reply_to_author": {
+              "username": "skater.example"
+             }
+            }
+           }
+          }
+         ],
+         "page_info": {
+          "has_next_page": false
+         }
+        },
+        "__typename": "XDTTextAppThreadView"
+       }
+      }
+     ]
+    },
+    "pinned_replies": null,
+    "direct_replies": {
+     "edges": [
+      {
+       "node": {
+        "fetch_token": "x",
+        "posts": {
+         "edges": [
+          {
+           "node": {
+            "pk": "5003",
+            "id": "5003_402",
+            "code": "DRep003",
+            "user": {
+             "pk": "402",
+             "id": "402",
+             "username": "fan_one",
+             "profile_pic_url": "https://scontent.cdninstagram.com/v/402.jpg",
+             "is_verified": false
+            },
+            "caption": {
+             "text": "Not you tracking it yourself"
+            },
+            "taken_at": 1796990200,
+            "like_count": 3,
+            "image_versions2": {
+             "candidates": []
+            },
+            "video_versions": null,
+            "carousel_media": null,
+            "permalink": "https://www.threads.com/@fan_one/post/DRep003",
+            "text_post_app_info": {
+             "is_reply": true,
+             "direct_reply_count": 0,
+             "repost_count": 0,
+             "share_info": {
+              "quoted_post": null,
+              "reposted_post": null
+             },
+             "reply_to_author": {
+              "username": "skater.example"
+             }
+            }
+           }
+          },
+          {
+           "node": {
+            "pk": "5004",
+            "id": "5004_401",
+            "code": "DRep004",
+            "user": {
+             "pk": "401",
+             "id": "401",
+             "username": "skater.example",
+             "profile_pic_url": "https://scontent.cdninstagram.com/v/401.jpg",
+             "is_verified": false,
+             "full_name": "Sam Skater"
+            },
+            "caption": {
+             "text": "Of course I am"
+            },
+            "taken_at": 1796990300,
+            "like_count": 3,
+            "image_versions2": {
+             "candidates": []
+            },
+            "video_versions": null,
+            "carousel_media": null,
+            "permalink": "https://www.threads.com/@skater.example/post/DRep004",
+            "text_post_app_info": {
+             "is_reply": true,
+             "direct_reply_count": 0,
+             "repost_count": 0,
+             "share_info": {
+              "quoted_post": null,
+              "reposted_post": null
+             },
+             "reply_to_author": {
+              "username": "fan_one"
+             }
+            }
+           }
+          }
+         ],
+         "page_info": {
+          "has_next_page": false
+         }
+        },
+        "__typename": "XDTTextAppThreadView"
+       }
+      },
+      {
+       "node": {
+        "fetch_token": "x",
+        "posts": {
+         "edges": [
+          {
+           "node": {
+            "pk": "5005",
+            "id": "5005_403",
+            "code": "DRep005",
+            "user": {
+             "pk": "403",
+             "id": "403",
+             "username": "fan.two",
+             "profile_pic_url": "https://scontent.cdninstagram.com/v/403.jpg",
+             "is_verified": false
+            },
+            "caption": {
+             "text": "Congrats on the couch"
+            },
+            "taken_at": 1796990400,
+            "like_count": 3,
+            "image_versions2": {
+             "candidates": []
+            },
+            "video_versions": null,
+            "carousel_media": null,
+            "permalink": "https://www.threads.com/@fan.two/post/DRep005",
+            "text_post_app_info": {
+             "is_reply": true,
+             "direct_reply_count": 0,
+             "repost_count": 0,
+             "share_info": {
+              "quoted_post": {
+               "pk": "5099",
+               "id": "5099_402",
+               "code": "DQuote9",
+               "user": {
+                "pk": "402",
+                "id": "402",
+                "username": "fan_one",
+                "profile_pic_url": "https://scontent.cdninstagram.com/v/402.jpg",
+                "is_verified": false
+               },
+               "caption": {
+                "text": "quoted inside a reply"
+               },
+               "taken_at": 1796980000,
+               "like_count": 3,
+               "image_versions2": {
+                "candidates": []
+               },
+               "video_versions": null,
+               "carousel_media": null,
+               "permalink": "https://www.threads.com/@fan_one/post/DQuote9",
+               "text_post_app_info": {
+                "is_reply": false,
+                "direct_reply_count": 0,
+                "repost_count": 0,
+                "share_info": {
+                 "quoted_post": null,
+                 "reposted_post": null
+                }
+               }
+              },
+              "reposted_post": null
+             },
+             "reply_to_author": {
+              "username": "skater.example"
+             }
+            }
+           }
+          }
+         ],
+         "page_info": {
+          "has_next_page": false
+         }
+        },
+        "__typename": "XDTTextAppThreadView"
+       }
+      }
+     ],
+     "page_info": {
+      "has_next_page": true
+     }
+    },
+    "has_unavailable_replies": false
+   }
+  }
+ },
+ "extensions": {
+  "is_final": true
+ }
+}

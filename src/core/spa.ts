@@ -1,17 +1,41 @@
 // Helpers for steering a single-page app that sits underneath the overlay.
 
 /**
- * Navigate the site's own router to `path`. Clicking a real link the site
- * rendered is the most faithful; otherwise push the URL and tell the router.
+ * What to do when the site has no link to `path` in the page (feeds unmount
+ * posts that scrolled away): `popstate` pushes the URL and tells the router,
+ * which works for routers that listen to popstate; `reload` loads the page
+ * at that URL, which always works but is slower.
  */
-export function navigateSpa(path: string, doc: Document = document): void {
-  const link = doc.querySelector<HTMLAnchorElement>(`a[href="${cssEscape(path)}"]`);
+export type NavFallback = 'popstate' | 'reload';
+
+/**
+ * Navigate the site's own router to `path`. Clicking a real link the site
+ * rendered is the most faithful; otherwise use the fallback.
+ */
+export function navigateSpa(path: string, fallback: NavFallback = 'popstate'): void {
+  const link = findLink(path);
   if (link) {
     link.click();
     return;
   }
+  if (fallback === 'reload') {
+    location.assign(path);
+    return;
+  }
   history.pushState(history.state, '', path);
   window.dispatchEvent(new PopStateEvent('popstate', { state: history.state }));
+}
+
+function findLink(path: string): HTMLAnchorElement | undefined {
+  for (const a of document.querySelectorAll<HTMLAnchorElement>('a[href]')) {
+    try {
+      const u = new URL(a.href);
+      if (u.origin === location.origin && u.pathname === path) return a;
+    } catch {
+      // Unparseable href; skip.
+    }
+  }
+  return undefined;
 }
 
 /**
@@ -41,22 +65,21 @@ function findScroller(start: Element | null): HTMLElement | undefined {
   return best;
 }
 
-function cssEscape(s: string): string {
-  return typeof CSS !== 'undefined' && CSS.escape ? CSS.escape(s) : s.replace(/["\\]/g, '\\$&');
-}
-
 /**
  * Remembers whether we navigated the site away, so closing a thread can go
  * back instead of guessing where the user came from.
  */
 export class NavTracker {
   private depth = 0;
-  constructor(private home: string) {}
+  constructor(
+    private home: string,
+    private fallback: NavFallback = 'popstate',
+  ) {}
 
   go(path: string): void {
     if (location.pathname === path) return;
     this.depth++;
-    navigateSpa(path);
+    navigateSpa(path, this.fallback);
   }
 
   back(): void {
@@ -64,7 +87,7 @@ export class NavTracker {
       this.depth--;
       history.back();
     } else if (location.pathname !== this.home) {
-      navigateSpa(this.home);
+      navigateSpa(this.home, this.fallback);
     }
   }
 }
