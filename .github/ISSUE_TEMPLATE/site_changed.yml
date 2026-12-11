@@ -1,0 +1,40 @@
+name: Site changed
+description: The inbox is stuck on "Loading…" or posts are missing or garbled.
+labels: [site-changed]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Sites change their internal data often, which breaks the parser. Thanks for reporting it!
+        **Do not paste raw network responses here**: they contain your account data.
+  - type: dropdown
+    id: site
+    attributes:
+      label: Site
+      options: [X (Twitter), Threads]
+    validations:
+      required: true
+  - type: dropdown
+    id: page
+    attributes:
+      label: Which page?
+      options: [Home feed, Opening a conversation, Loading older posts, Profile or search, Other]
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What do you see?
+      description: For example "stuck on Loading…", "replies missing", "names show as handles".
+    validations:
+      required: true
+  - type: input
+    id: since
+    attributes:
+      label: When did it start?
+      placeholder: Today, after a site update…
+  - type: input
+    id: version
+    attributes:
+      label: SocialInbox version and browser
+      placeholder: v0.1.0, Chrome 156

@@ -1,0 +1,46 @@
+name: Bug report
+description: Something is broken or looks wrong.
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you expect, and what happened instead? Screenshots help (blur anything personal).
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open x.com
+        2. Click the first conversation
+        3. …
+    validations:
+      required: true
+  - type: dropdown
+    id: site
+    attributes:
+      label: Site
+      options: [X (Twitter), Threads, Both]
+    validations:
+      required: true
+  - type: dropdown
+    id: theme
+    attributes:
+      label: Theme
+      options: [Gmail-style, Outlook-style, Both]
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and version
+      placeholder: Chrome 156, Firefox 140…
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: SocialInbox version
+      description: Shown at the bottom of the extension's popup.
+      placeholder: v0.1.0

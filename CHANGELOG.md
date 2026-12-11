@@ -1,0 +1,28 @@
+# Changelog
+
+All notable changes to this project are documented here. The format follows
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses
+[Semantic Versioning](https://semver.org/).
+
+## [Unreleased]
+
+## [0.1.0] - 2026-12-11
+
+First release.
+
+### Added
+
+- Shows X (Twitter) and Threads feeds as a webmail inbox, one row per
+  conversation, with read/unread state.
+- Gmail-style theme and Outlook-style theme (three panes with a reading pane).
+- Conversation view with replies, quoted posts as forwarded messages, and
+  photos and videos as attachments.
+- Infinite scroll that asks the real site for older posts.
+- Alt+Shift+M boss key to switch between the inbox and the real site.
+- Tab disguise: mail-style title and favicon while the inbox is shown.
+- Popup to turn the extension on or off and pick a theme per site, with
+  links to the source code.
+- Chrome (Manifest V3) and Firefox 128+ builds.
+
+[Unreleased]: https://github.com/yatping/socialinbox/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/yatping/socialinbox/releases/tag/v0.1.0
