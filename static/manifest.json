@@ -1,0 +1,34 @@
+{
+  "manifest_version": 3,
+  "name": "SocialInbox",
+  "version": "0.0.0",
+  "description": "Browse your social media feeds in a webmail-style inbox. Runs entirely in your browser.",
+  "permissions": ["storage"],
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "SocialInbox",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://x.com/*", "https://twitter.com/*", "https://www.threads.com/*", "https://www.threads.net/*"],
+      "js": ["interceptor.js"],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": ["https://x.com/*", "https://twitter.com/*", "https://www.threads.com/*", "https://www.threads.net/*"],
+      "js": ["content.js"],
+      "run_at": "document_start"
+    }
+  ]
+}
