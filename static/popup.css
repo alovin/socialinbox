@@ -11,3 +11,7 @@ section.disabled { opacity: .5; pointer-events: none; }
 .hint { margin: 12px 0 0; color: color-mix(in srgb, currentColor 70%, transparent); }
 .hint.small { font-size: 11px; margin-top: 6px; }
 kbd { font: 11px ui-monospace, monospace; padding: 1px 4px; border: 1px solid color-mix(in srgb, currentColor 30%, transparent); border-radius: 3px; }
+footer { display: flex; align-items: center; gap: 4px; margin-top: 12px; padding-top: 10px; border-top: 1px solid color-mix(in srgb, currentColor 12%, transparent); font-size: 11px; color: color-mix(in srgb, currentColor 60%, transparent); }
+footer a { color: inherit; }
+footer a:hover { color: CanvasText; }
+footer .version { margin-left: auto; }

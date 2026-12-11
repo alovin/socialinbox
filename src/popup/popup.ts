@@ -2,6 +2,8 @@ import { loadSettings, saveSettings, themeFor, type Settings } from '../core/set
 import { sources } from '../sources';
 import { themes } from '../themes';
 
+const REPO = 'https://github.com/yatping/socialinbox';
+
 async function main() {
   const app = document.getElementById('app')!;
   let settings: Settings = await loadSettings();
@@ -51,10 +53,24 @@ async function main() {
         ' on the site to switch between the inbox and the real page.',
       ),
       el('p', { class: 'hint small' }, 'Everything runs in your browser. Nothing is sent anywhere.'),
+      el(
+        'footer',
+        null,
+        link(REPO, 'Source code'),
+        ' · ',
+        link(`${REPO}/issues`, 'Report a problem'),
+        ' · ',
+        link(`${REPO}/blob/main/LICENSE`, 'MIT'),
+        el('span', { class: 'version' }, `v${chrome.runtime.getManifest().version}`),
+      ),
     );
   };
 
   render();
+}
+
+function link(href: string, text: string): HTMLElement {
+  return el('a', { href, target: '_blank', rel: 'noopener noreferrer' }, text);
 }
 
 function el(tag: string, attrs: Record<string, string> | null, ...children: (Node | string)[]): HTMLElement {

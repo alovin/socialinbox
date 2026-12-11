@@ -3,7 +3,10 @@
   "name": "SocialInbox",
   "version": "0.0.0",
   "description": "Browse your social media feeds in a webmail-style inbox. Runs entirely in your browser.",
-  "permissions": ["storage"],
+  "homepage_url": "https://github.com/yatping/socialinbox",
+  "permissions": [
+    "storage"
+  ],
   "icons": {
     "16": "icons/icon16.png",
     "32": "icons/icon32.png",
@@ -20,14 +23,28 @@
   },
   "content_scripts": [
     {
-      "matches": ["https://x.com/*", "https://twitter.com/*", "https://www.threads.com/*", "https://www.threads.net/*"],
-      "js": ["interceptor.js"],
+      "matches": [
+        "https://x.com/*",
+        "https://twitter.com/*",
+        "https://www.threads.com/*",
+        "https://www.threads.net/*"
+      ],
+      "js": [
+        "interceptor.js"
+      ],
       "run_at": "document_start",
       "world": "MAIN"
     },
     {
-      "matches": ["https://x.com/*", "https://twitter.com/*", "https://www.threads.com/*", "https://www.threads.net/*"],
-      "js": ["content.js"],
+      "matches": [
+        "https://x.com/*",
+        "https://twitter.com/*",
+        "https://www.threads.com/*",
+        "https://www.threads.net/*"
+      ],
+      "js": [
+        "content.js"
+      ],
       "run_at": "document_start"
     }
   ]
