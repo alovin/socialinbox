@@ -15,14 +15,17 @@
 
 ## Layers
 
-**Source adapters** (`src/sources/<id>/`) know one website. An adapter:
+**Source adapters** (`src/sources/<id>/`) know one website. The cheap
+part that runs in the page (`capture.ts`: hostnames and which URLs to
+capture) is kept apart from the parser so the main-world script stays
+small. An adapter:
 
 - declares which hostnames it runs on and which network requests carry feed
   data (`matchHost`, `capture`);
 - turns a captured JSON payload into normalized `Post` objects (`parse`);
 - can read data the page embedded at load time (`scanDocument`, optional);
 - maps UI intents back onto the real site (`openThread`, `closeThread`,
-  `loadMore`, `originalUrl`).
+  `loadMore`) and reads which post the site is showing (`currentPostId`).
 
 Parsers are pure functions of JSON and are unit tested against fixtures.
 
@@ -34,13 +37,22 @@ which posts belong in the inbox (timeline posts) and notifies subscribers.
 
 **Themes** (`src/themes/<id>/`) know one look. A theme gets a `ShadowRoot`
 and a set of `ViewActions` on `mount`, and a `ViewModel` on every `update`.
-Themes never talk to adapters or the page directly. Shared mapping from posts
+Themes never talk to adapters or the page directly. Most themes extend
+`MailTheme` (`src/themes/shared/base.ts`), which handles styles, scroll
+position and infinite scroll; a theme with a reading pane sets
+`splitView`. Shared mapping from posts
 to email-like fields (subject, snippet, date label) lives in
 `src/core/email.ts` so all themes present a post the same way.
 
 **The controller** (`src/content/controller.ts`) ties everything together:
-it owns the overlay host element, view state (inbox or thread), settings,
-the boss key and the tab disguise (title and favicon).
+it owns the overlay host element, view state (inbox or thread), read state,
+settings, the boss key (Alt+Shift+M) and the tab disguise (title and
+favicon). It groups inbox posts into one row per conversation and follows
+the site's back/forward navigation.
+
+**Registries**: `src/sources/index.ts` lists adapters,
+`src/sources/captures.ts` lists capture specs, `src/themes/index.ts` lists
+themes. The popup builds its menus from them.
 
 ## Why an overlay instead of restyling the site
 

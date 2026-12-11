@@ -17,6 +17,7 @@ npm run build       # bundles to dist/chrome and dist/firefox
 npm run watch       # rebuild on change
 npm test            # vitest
 npm run typecheck   # tsc --noEmit
+npm run preview     # dist/preview/index.html?theme=<id>[&thread=p0]
 ```
 
 Run `npm run typecheck && npm test` before every commit.
@@ -24,14 +25,20 @@ Run `npm run typecheck && npm test` before every commit.
 ## Layout
 
 ```
-src/core/        model, store, contracts (SourceAdapter, Theme), registry, email mapping
-src/content/     interceptor (main world), content entry, controller
-src/sources/<id> one folder per website: adapter + pure parser
-src/themes/<id>  one folder per look: theme class + styles
-src/popup/       settings popup
-static/          manifest template, icons, popup html
-test/            vitest specs and JSON fixtures
-docs/            architecture, plan, how-to guides
+src/core/         model, store, contracts (SourceAdapter, Theme, CaptureSpec),
+                  settings, email mapping, JSON and SPA helpers
+src/content/      interceptor (main world), bridge, content entry, controller
+src/sources/<id>/ one folder per website: capture spec, pure parser, adapter
+src/sources/      index.ts (adapters) and captures.ts (main-world specs)
+src/themes/<id>/  one folder per look: theme class + styles
+src/themes/shared MailTheme base class, h() DOM helper, icons, post parts
+src/themes/index  theme registry
+src/popup/        settings popup
+src/preview/      theme preview page with made-up sample posts
+static/           manifest template, icons, popup html/css
+scripts/          build, preview and icon scripts
+test/             vitest specs and JSON fixtures
+docs/             architecture, plan, how-to guides
 ```
 
 ## Rules
@@ -43,6 +50,8 @@ docs/            architecture, plan, how-to guides
   `Post[]` with no DOM or network access, so it can be tested with fixtures.
   Walk JSON defensively: sites change shapes often, and a missing field must
   never throw.
+- **New hosts go in `static/manifest.json`** (both content script entries)
+  as well as the source's `matchHost`.
 - **Every parser change needs a fixture.** Put a trimmed, anonymized response
   in `test/fixtures/<source>/` and a spec next to the others.
 - **No trademarks.** Themes may evoke a webmail layout but must not use
@@ -62,3 +71,6 @@ docs/            architecture, plan, how-to guides
 
 - New website: `docs/adding-a-source.md`.
 - New look: `docs/adding-a-theme.md`.
+- Running and debugging: `docs/development.md`.
+
+Verify UI changes visually with `npm run preview`, not only with tests.
