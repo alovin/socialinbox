@@ -1,41 +1,139 @@
+<div align="center">
+
+<img src="static/icons/icon128.png" width="72" height="72" alt="">
+
 # SocialInbox
 
-A browser extension that shows your social media feeds as a webmail inbox.
-Browse Threads or X while the tab looks like a Gmail-style or Outlook-style
-mail client.
+**Read X and Threads in a tab that looks like your work email.**
 
-It only changes how the page looks in your browser. There is no backend,
-no account, and nothing you read leaves your machine.
+A browser extension that shows your social feeds as a webmail inbox.
+Nothing leaves your browser.
 
-| Source      | Themes                     |
-| ----------- | -------------------------- |
-| Threads     | Gmail-style, Outlook-style |
-| X (Twitter) | Gmail-style, Outlook-style |
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![Latest release](https://img.shields.io/github/v/release/yatping/socialinbox)](https://github.com/yatping/socialinbox/releases/latest)
+![Chrome](https://img.shields.io/badge/Chrome-MV3-4285F4)
+![Firefox](https://img.shields.io/badge/Firefox-128%2B-FF7139)
 
-## Install (development build)
+<img src="docs/images/gmail-style-inbox.png" alt="The X home feed shown as a Gmail-style inbox" width="900">
+
+</div>
+
+## Features
+
+- **Your feed as an inbox.** Each conversation becomes one row: the author is
+  the sender, the first line is the subject, the rest is the preview.
+- **Conversations as email threads.** Open a row to read the post and its
+  replies as messages. Quoted posts appear as forwarded messages, and photos
+  and videos as attachments.
+- **Two looks.** A Gmail-style layout, and an Outlook-style layout with a
+  folder pane, message list and reading pane.
+- **Boss key.** Press <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>M</kbd> to switch
+  between the inbox and the real site.
+- **Tab disguise.** While the inbox is showing, the tab's title and icon look
+  like a mail client.
+- **Infinite scroll.** Scroll to the bottom and older posts load, just as on
+  the site.
+- **Private by design.** No servers, no accounts, no analytics. See the
+  [privacy policy](PRIVACY.md).
+
+|              Gmail-style conversation              |           Outlook-style reading pane            |
+| :------------------------------------------------: | :---------------------------------------------: |
+| ![Gmail-style](docs/images/gmail-style-thread.png) | ![Outlook-style](docs/images/outlook-style.png) |
+
+<sub>Screenshots use made-up sample posts.</sub>
+
+## Supported sites
+
+| Site        | Gmail-style | Outlook-style |
+| ----------- | :---------: | :-----------: |
+| X (Twitter) |     ✅      |      ✅       |
+| Threads     |     ✅      |      ✅       |
+
+More sites and themes can be added without touching the existing ones; see
+[Contributing](#contributing).
+
+## Install
+
+### From a release (no build needed)
+
+1. Download the zip for your browser from the
+   [latest release](https://github.com/yatping/socialinbox/releases/latest).
+2. **Chrome, Edge, Brave:** unzip it, open `chrome://extensions`, turn on
+   **Developer mode**, click **Load unpacked** and choose the unzipped folder.
+3. **Firefox 128+:** open `about:debugging#/runtime/this-firefox`, click
+   **Load Temporary Add-on** and choose the zip (or its `manifest.json`).
+
+### From source
 
 ```sh
+git clone https://github.com/yatping/socialinbox.git
+cd socialinbox
 npm install
-npm run build
+npm run build   # outputs dist/chrome and dist/firefox
 ```
 
-- **Chrome / Edge:** open `chrome://extensions`, turn on Developer mode,
-  choose "Load unpacked" and pick `dist/chrome`.
-- **Firefox (128+):** open `about:debugging#/runtime/this-firefox`, choose
-  "Load Temporary Add-on" and pick `dist/firefox/manifest.json`.
+Then load `dist/chrome` or `dist/firefox` as above.
 
-Then open x.com or threads.com. Press **Alt+Shift+M** to flip between the
-inbox view and the real site. Use the toolbar popup to pick a theme or
-turn the disguise off.
+## Usage
 
-## Docs
+Open [x.com](https://x.com) or [threads.com](https://www.threads.com) as
+usual. The page opens as an inbox.
 
-- [Architecture](docs/architecture.md)
-- [Plan](docs/plan.md)
-- [Adding a source](docs/adding-a-source.md)
-- [Adding a theme](docs/adding-a-theme.md)
-- [Development](docs/development.md)
+- Click a row to open the conversation, and the back arrow to return.
+- Press <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>M</kbd>
+  (<kbd>⌥</kbd>+<kbd>⇧</kbd>+<kbd>M</kbd> on macOS) to show the real site, and
+  again to go back to the inbox.
+- **Reply**, **Forward** and the open-in-new icon switch to the real site, so
+  you can act on the post there.
+- Click the toolbar icon to pick a theme for each site or turn SocialInbox off.
+
+## How it works
+
+The real site keeps running underneath a full-screen overlay drawn in a
+Shadow DOM. A small script reads the feed data the site already downloads,
+turns it into a common post format, and a theme draws it as mail. Opening a
+conversation or loading older posts drives the real site, so it fetches
+exactly what it normally would.
+
+The parts are independent: **sources** know a site and **themes** know a
+look. Any source works with any theme. Details are in
+[docs/architecture.md](docs/architecture.md).
+
+## FAQ
+
+**Is my data sent anywhere?**
+No. The extension makes no network requests of its own. It only reads what
+the site already sent to your browser. See [PRIVACY.md](PRIVACY.md).
+
+**Can I post, like or reply from the inbox?**
+Not yet. Reply and Forward take you to the real site. Native actions are on
+the [roadmap](docs/plan.md).
+
+**The inbox is stuck on "Loading…".**
+The site probably changed its internal data format. Please open a
+[Site changed](https://github.com/yatping/socialinbox/issues/new?template=site_changed.yml)
+issue. Press the boss key to keep using the real site in the meantime.
+
+**Does it work on mobile?**
+No, it targets desktop Chrome, Edge, Brave and Firefox.
+
+## Contributing
+
+Contributions are welcome, especially fixes for sites that changed, new
+sites and new themes. Start with [CONTRIBUTING.md](CONTRIBUTING.md), then:
+
+- [Adding a source](docs/adding-a-source.md) (a new site)
+- [Adding a theme](docs/adding-a-theme.md) (a new look)
+- [Development](docs/development.md) (building, debugging, previewing themes)
+
+Please follow the [Code of Conduct](CODE_OF_CONDUCT.md), and report security
+issues privately as described in [SECURITY.md](SECURITY.md).
 
 ## License
 
-[MIT](LICENSE). SocialInbox is not affiliated with Google, Microsoft, Meta or X Corp.
+[MIT](LICENSE) © Patrick Ng
+
+SocialInbox is an independent project. It is not affiliated with, endorsed
+by or sponsored by Google, Microsoft, Meta or X Corp. Gmail and Outlook are
+trademarks of their respective owners and are named only to describe the
+style of each theme.
