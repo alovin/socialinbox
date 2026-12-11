@@ -2,6 +2,7 @@ import { subjectOf } from '../../core/email';
 import type { Theme, ViewActions, ViewModel } from '../../core/theme';
 
 const LOAD_MORE_THRESHOLD_PX = 800;
+const RETRY_MS = 2500;
 
 /**
  * Shared plumbing for mail-like themes: styles, the scroll container,
@@ -76,6 +77,7 @@ export abstract class MailTheme implements Theme {
   }
 
   unmount(): void {
+    clearTimeout(this.retry);
     this.scroller?.removeEventListener('scroll', this.onScroll);
     this.root?.replaceChildren();
     if (this.root) this.root.adoptedStyleSheets = [];
@@ -88,10 +90,19 @@ export abstract class MailTheme implements Theme {
   /** Update parts of the shell that depend on state, like folder counts. */
   protected updateChrome(_vm: ViewModel): void {}
 
+  private retry = 0;
+
   private requestMore(): void {
     if (!this.wantMore) return;
-    this.wantMore = false; // re-armed by the next update
+    // Re-armed by the next update, or after a pause if the site sent nothing
+    // (e.g. it was not ready to load more yet), so a short list keeps filling.
+    this.wantMore = false;
     this.actions.loadMore();
+    clearTimeout(this.retry);
+    this.retry = window.setTimeout(() => {
+      this.wantMore = true;
+      this.onScroll();
+    }, RETRY_MS);
   }
 }
 
