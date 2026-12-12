@@ -1,6 +1,8 @@
-// Renders Traditional Chinese (Taiwan) promo images for social media into store/social/:
-// five 1080x1080 squares (Threads, Instagram, Facebook carousel) and one
-// 1600x900 image for X. UI captures use the made-up Chinese sample feed.
+// Renders promo images for social media into store/social/:
+// - zh-*: Traditional Chinese (Taiwan), five 1080x1080 squares (Threads,
+//   Instagram, Facebook carousel) and one 1600x900 image for X.
+// - en-x-*: English, five 1600x900 images for an X launch post and thread.
+// UI captures use the made-up sample feeds.
 //
 // Usage: node scripts/social-assets.mjs   (macOS: uses Google Chrome)
 import { execFileSync } from 'node:child_process';
@@ -61,8 +63,10 @@ function shoot(url, file, width, height, scale = 1, fixed = false) {
 }
 
 const file = (p) => `file://${p}`;
-const preview = (q) =>
-  file(path.join(root, 'dist/preview/index.html')) + `?${q}&sample=zh&lang=zh-TW&now=2026-12-09T15:30:00`;
+const preview = (q, lang = 'zh') =>
+  file(path.join(root, 'dist/preview/index.html')) +
+  `?${q}&now=2026-12-09T15:30:00&` +
+  (lang === 'zh' ? 'sample=zh&lang=zh-TW' : 'lang=en-US');
 
 // 1. UI captures at 2x.
 const ui = {
@@ -73,6 +77,15 @@ const ui = {
 shoot(preview('theme=gmail-style'), ui.inbox, 1440, 900, 2);
 shoot(preview('theme=gmail-style&thread=p0'), ui.thread, 1440, 900, 2);
 shoot(preview('theme=outlook-style&thread=p0&logo=demo'), ui.outlook, 1440, 900, 2);
+const en = {
+  inbox: path.join(work, 'en-inbox.png'),
+  thread: path.join(work, 'en-thread.png'),
+  outlook: path.join(work, 'en-outlook.png'),
+};
+shoot(preview('theme=gmail-style', 'en'), en.inbox, 1440, 900, 2);
+// Narrower, so the whole window fits beside the text without cutting off message dates.
+shoot(preview('theme=gmail-style&thread=p0', 'en'), en.thread, 1100, 980, 2);
+shoot(preview('theme=outlook-style&thread=p0&logo=demo', 'en'), en.outlook, 1440, 900, 2);
 
 // 2. Layouts.
 const ICON = file(path.join(root, 'static/icons/icon128.png'));
@@ -81,7 +94,13 @@ const MAIL_FAVICON = `data:image/svg+xml,${encodeURIComponent(
   '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect x="2" y="6" width="28" height="20" rx="3" fill="#1a73e8"/><path d="M4 9l12 9 12-9" fill="none" stroke="#fff" stroke-width="2.5"/></svg>',
 )}`;
 
-const base = (w, h, bg, body) => `<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><style>
+const base = (
+  w,
+  h,
+  bg,
+  body,
+  lang = 'zh-Hant',
+) => `<!DOCTYPE html><html lang="${lang}"><head><meta charset="utf-8"><style>
 * { box-sizing: border-box; margin: 0; }
 html, body { width: ${w}px; height: ${h}px; overflow: hidden; }
 body { font-family: ${FONT}; background: ${bg}; color: #fff; -webkit-font-smoothing: antialiased; position: relative; }
@@ -110,6 +129,12 @@ kbd { display: inline-grid; place-items: center; min-width: 110px; height: 110px
 .card b { display: block; font-size: 36px; font-weight: 600; margin-bottom: 8px; }
 .card span { font-size: 25px; color: rgba(255,255,255,.82); line-height: 1.5; }
 .page { position: absolute; right: 44px; top: 40px; font: 600 22px -apple-system, sans-serif; color: rgba(255,255,255,.6); }
+html[lang="en"] body { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif; }
+html[lang="en"] h1 { font-weight: 800; letter-spacing: -1.5px; line-height: 1.08; }
+html[lang="en"] p.sub { letter-spacing: 0; }
+html[lang="en"] .card { padding: 30px 32px; }
+html[lang="en"] .card b { font-size: 29px; font-weight: 700; margin-bottom: 10px; }
+html[lang="en"] .card span { font-size: 22px; }
 </style></head><body>${body}</body></html>`;
 
 const BG = {
@@ -231,6 +256,91 @@ const images = [
     ),
   ],
 ];
+
+// English, 16:9 for X: text on the left, the app on the right running off the edge.
+const enBase = (bg, body) => base(1600, 900, bg, body, 'en');
+const enSide = (title, sub, extra = '') =>
+  `<div style="position:absolute;left:96px;top:0;bottom:0;width:600px;display:flex;flex-direction:column;justify-content:center">
+    <div>${badge}</div><h1 style="font-size:64px">${title}</h1>
+    <p class="sub" style="margin-top:24px;font-size:28px">${sub}</p>${extra}</div>`;
+const EN_WINDOW = 'left:760px;top:140px;width:1140px';
+
+images.push(
+  [
+    'en-x-1-inbox',
+    1600,
+    900,
+    enBase(
+      BG.blue,
+      glows('#60a5fa', '#22d3ee') +
+        enSide(
+          'Your social feed, disguised as email',
+          'Read Threads and X in a Gmail- or Outlook-style inbox. Free, open source, nothing leaves your browser.',
+        ) +
+        browser(en.inbox, 'Inbox (22) - Mail', EN_WINDOW),
+    ),
+  ],
+  [
+    'en-x-2-thread',
+    1600,
+    900,
+    enBase(
+      BG.indigo,
+      glows('#a5b4fc', '#f0abfc') +
+        enSide(
+          'Replies read like an email thread',
+          'Every reply becomes a message. Photos and videos become attachments.',
+        ) +
+        browser(en.thread, 'Sunrise hike before work ☀️ - Mail', 'left:760px;top:110px;width:760px'),
+    ),
+  ],
+  [
+    'en-x-3-bosskey',
+    1600,
+    900,
+    enBase(
+      BG.night,
+      glows('#6366f1', '#0ea5e9') +
+        `<div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center">
+          ${badge}<h1 style="font-size:76px">One shortcut back to the real site</h1>
+          <div style="display:flex;align-items:center;margin:64px 0 64px"><kbd>Alt</kbd><span class="plus">+</span><kbd>Shift</kbd><span class="plus">+</span><kbd>M</kbd></div>
+          <p class="sub">Press it again to return to your inbox. The tab title and icon change too.</p>
+          <p class="sub" style="font-size:24px;margin-top:14px;color:rgba(255,255,255,.62)">On a Mac: Option ⌥ + Shift ⇧ + M</p></div>`,
+    ),
+  ],
+  [
+    'en-x-4-logo',
+    1600,
+    900,
+    enBase(
+      BG.teal,
+      glows('#7dd3fc', '#5eead4') +
+        enSide(
+          'Add your<br>company logo',
+          'Two mail styles to choose from, and your own logo in the header and the tab.',
+        ) +
+        browser(en.outlook, 'Sunrise hike before work ☀️ - Mail', EN_WINDOW),
+    ),
+  ],
+  [
+    'en-x-5-private',
+    1600,
+    900,
+    enBase(
+      BG.violet,
+      glows('#c4b5fd', '#f0abfc') +
+        `<div style="position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:0 110px">
+          <div style="text-align:center">${badge}<h1 style="font-size:76px">Free. Open source. No tracking.</h1></div>
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin:60px 0 54px">
+            <div class="card"><b>🔒 Stays on your device</b><span>No servers and no accounts. Everything happens in your browser.</span></div>
+            <div class="card"><b>🚫 Collects nothing</b><span>No analytics, no ads. Nothing is ever sent anywhere.</span></div>
+            <div class="card"><b>💻 MIT licensed</b><span>Every line of code is on GitHub for you to read.</span></div>
+          </div>
+          <div style="text-align:center"><span class="pill">Chrome and Firefox</span><span class="pill">Threads · X</span></div>
+          <p class="sub" style="text-align:center;margin-top:26px;font-size:27px">github.com/yatping/socialinbox</p></div>`,
+    ),
+  ],
+);
 
 for (const [name, w, h, html] of images) {
   const htmlPath = path.join(work, `${name}.html`);
