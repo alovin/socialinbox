@@ -6,6 +6,11 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-12
+
+First stable release, published to the Chrome Web Store. No functional
+changes since 0.1.1.
+
 ## [0.1.1] - 2026-12-12
 
 ### Added
@@ -36,6 +41,7 @@ First release.
   links to the source code.
 - Chrome (Manifest V3) and Firefox 128+ builds.
 
-[Unreleased]: https://github.com/yatping/socialinbox/compare/v0.1.1...HEAD
+[Unreleased]: https://github.com/yatping/socialinbox/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/yatping/socialinbox/compare/v0.1.1...v1.0.0
 [0.1.1]: https://github.com/yatping/socialinbox/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/yatping/socialinbox/releases/tag/v0.1.0

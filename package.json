@@ -1,6 +1,6 @@
 {
   "name": "socialinbox",
-  "version": "0.1.1",
+  "version": "1.0.0",
   "private": true,
   "description": "Browse social media feeds in a webmail-style interface.",
   "keywords": [
