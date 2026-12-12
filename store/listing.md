@@ -40,6 +40,9 @@ Press Alt+Shift+M (Option+Shift+M on Mac) to switch between the inbox and the re
 ★ EVEN THE TAB IS IN DISGUISE
 While the inbox is showing, the tab's title and icon look like a mail client.
 
+★ YOUR OWN LOGO
+Upload your company's logo in the settings and the inbox shows it in place of the "Mail" mark, and as the tab icon if you like. It stays on your device.
+
 ★ PRIVATE BY DESIGN
 • No servers, no accounts, no analytics.
 • Your feed is read locally from the page you are already viewing.
@@ -80,7 +83,7 @@ SocialInbox is an independent project and is not affiliated with, endorsed by or
 
 **Permission justification — `storage`:**
 
-> Saves the user's settings: whether the extension is on and which theme (Gmail-style or Outlook-style) to use for each site.
+> Saves the user's settings: whether the extension is on, which theme (Gmail-style or Outlook-style) to use for each site, and an optional logo the user uploads. Everything stays in the browser.
 
 **Permission justification — host permissions (x.com, twitter.com, threads.com, threads.net):**
 

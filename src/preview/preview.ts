@@ -1,5 +1,6 @@
 // Theme preview page for development: renders a theme with sample posts and
-// no extension APIs. Query params: ?theme=<id>&thread=<postId>&now=<ISO time>&lang=<BCP 47>
+// no extension APIs. Query params: ?theme=<id>&thread=<postId>&now=<ISO time>&lang=<BCP 47>&logo=demo
+// (`logo=demo` shows a made-up company logo, as if the user had uploaded one).
 // (`now` pins the clock and `lang` the formatting locale, for stable screenshots).
 import type { SourceAdapter } from '../core/adapter';
 import { PostStore } from '../core/store';
@@ -28,8 +29,39 @@ const adapter: SourceAdapter = {
 };
 
 const store = new PostStore();
-new Controller(adapter, store, { enabled: true, themes: { preview: themeId } });
+const controller = new Controller(adapter, store, { enabled: true, themes: { preview: themeId } });
 store.add(samplePosts(Date.now()));
+if (params.get('logo') === 'demo') {
+  const logo = demoLogo();
+  controller.setBranding({ logo, icon: logo, logoAsIcon: false });
+}
+
+/** A made-up wordmark ("Northwind"), drawn on a canvas like an uploaded logo would be. */
+function demoLogo(): string {
+  const canvas = document.createElement('canvas');
+  canvas.width = 360;
+  canvas.height = 80;
+  const ctx = canvas.getContext('2d')!;
+  ctx.fillStyle = '#0f766e';
+  ctx.beginPath();
+  ctx.moveTo(8, 72);
+  ctx.lineTo(40, 8);
+  ctx.lineTo(72, 72);
+  ctx.closePath();
+  ctx.fill();
+  ctx.fillStyle = '#14b8a6';
+  ctx.beginPath();
+  ctx.moveTo(40, 72);
+  ctx.lineTo(60, 32);
+  ctx.lineTo(80, 72);
+  ctx.closePath();
+  ctx.fill();
+  ctx.fillStyle = '#134e4a';
+  ctx.font = '600 44px system-ui, sans-serif';
+  ctx.textBaseline = 'middle';
+  ctx.fillText('Northwind', 96, 44);
+  return canvas.toDataURL('image/png');
+}
 
 /** Make number and date formatting default to `lang` instead of the machine's locale. */
 function useLocale(lang: string): void {

@@ -52,6 +52,21 @@ describe.each(Object.entries(themes))('theme %s', (_id, { create }) => {
     expect(theme.documentTitle(vm())).toMatch(/Inbox \(1\)/);
   });
 
+  it("shows the user's logo in place of the default mark, and back again", () => {
+    const host = document.createElement('div');
+    const root = host.attachShadow({ mode: 'open' });
+    const theme = create();
+    theme.mount(root, actions());
+    theme.update(vm());
+    expect(root.querySelector('.custom-logo')).toBeNull();
+    const logo = 'data:image/png;base64,iVBORw0KGgo=';
+    theme.update(vm({ logoUrl: logo }));
+    expect(root.querySelector('.custom-logo')?.getAttribute('src')).toBe(logo);
+    theme.update(vm());
+    expect(root.querySelector('.custom-logo')).toBeNull();
+    expect(root.textContent).toContain('Mail');
+  });
+
   it('renders a thread with every message and attachments', () => {
     const host = document.createElement('div');
     const root = host.attachShadow({ mode: 'open' });

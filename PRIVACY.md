@@ -17,6 +17,8 @@ your device, in the page you are viewing.
 - Your settings (on/off and which theme to use for each site), in your
   browser's extension storage. If you use browser sync, your browser may sync
   these settings between your own devices.
+- Your own logo, if you upload one, as a small PNG in your browser's local
+  extension storage. It is not synced and never leaves your device.
 - Which conversations you have opened, in the tab's session storage, so they
   show as read. This is erased when the tab closes.
 
@@ -29,7 +31,7 @@ the site itself.
 
 ## Permissions
 
-- `storage`: to save your settings.
+- `storage`: to save your settings and your logo.
 - Access to the supported sites: to read their feed data and draw the inbox.
 
 ## Changes

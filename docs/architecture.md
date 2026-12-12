@@ -85,3 +85,11 @@ announces it is ready.
 Stored in `chrome.storage.sync`: whether the disguise is enabled and which
 theme each source uses. The popup edits them; the controller listens for
 changes and swaps themes live.
+
+The user's own logo (`src/core/branding.ts`) is kept in `chrome.storage.local`,
+since images are too big for sync storage. The settings page (`options.html`,
+the same script as the popup) re-draws an upload through a canvas into small
+PNGs, so only plain pixels reach the page: an SVG cannot carry script. The
+content script accepts only `data:image/png` URLs and passes the logo to themes
+as `ViewModel.logoUrl`; themes show it with `LogoSlot` from `shared/parts.ts`.
+The controller uses the square version as the tab icon when that option is on.

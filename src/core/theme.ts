@@ -19,6 +19,8 @@ export interface ViewModel {
   /** True until the first payload arrives. */
   loading: boolean;
   unreadCount: number;
+  /** The user's own logo (PNG data URL), shown in place of the theme's default mark. */
+  logoUrl?: string;
 }
 
 export interface ViewActions {

@@ -10,6 +10,12 @@ body {
     'Segoe UI',
     sans-serif;
 }
+/* The full settings page (options.html) uses the same markup, centred. */
+body.page {
+  width: auto;
+  max-width: 420px;
+  margin: 24px auto;
+}
 main {
   padding: 14px 16px 12px;
 }
@@ -83,4 +89,58 @@ footer a:hover {
 }
 footer .version {
   margin-left: auto;
+}
+.logo .row {
+  border-bottom: 0;
+}
+.logo-preview {
+  max-height: 28px;
+  max-width: 150px;
+  object-fit: contain;
+  margin-left: auto;
+}
+.logo-default {
+  margin-left: auto;
+  color: color-mix(in srgb, currentColor 60%, transparent);
+}
+.logo-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 0 8px;
+}
+.logo-actions input[type='file'] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+.button {
+  font: inherit;
+  padding: 4px 10px;
+  border: 1px solid color-mix(in srgb, currentColor 30%, transparent);
+  border-radius: 4px;
+  cursor: pointer;
+}
+.logo-actions input:focus-visible + .button {
+  outline: 2px solid Highlight;
+}
+.link-button {
+  font: inherit;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: LinkText;
+  cursor: pointer;
+  text-decoration: underline;
+}
+.check {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+.error {
+  margin: 6px 0 0;
+  color: #c5221f;
 }

@@ -1,4 +1,5 @@
 // Content-script entry (isolated world).
+import { DEFAULT_BRANDING, loadBranding, onBrandingChanged } from '../core/branding';
 import { parseBody } from '../core/json';
 import { DEFAULT_SETTINGS, loadSettings, onSettingsChanged } from '../core/settings';
 import { PostStore } from '../core/store';
@@ -28,10 +29,11 @@ if (adapter) {
     else scan();
   }
 
-  void loadSettings()
-    .catch(() => DEFAULT_SETTINGS)
-    .then((settings) => {
-      const controller = new Controller(adapter, store, settings);
+  void Promise.all([loadSettings().catch(() => DEFAULT_SETTINGS), loadBranding().catch(() => DEFAULT_BRANDING)]).then(
+    ([settings, branding]) => {
+      const controller = new Controller(adapter, store, settings, branding);
       onSettingsChanged((s) => controller.setSettings(s));
-    });
+      onBrandingChanged((b) => controller.setBranding(b));
+    },
+  );
 }

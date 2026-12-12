@@ -1,4 +1,5 @@
 import type { SourceAdapter } from '../core/adapter';
+import { DEFAULT_BRANDING, type Branding } from '../core/branding';
 import type { Post } from '../core/model';
 import { themeFor, type Settings } from '../core/settings';
 import type { PostStore } from '../core/store';
@@ -30,6 +31,7 @@ export class Controller {
     private adapter: SourceAdapter,
     private store: PostStore,
     private settings: Settings,
+    private branding: Branding = DEFAULT_BRANDING,
   ) {
     this.disguise = new TabDisguise();
     this.unsubscribe = store.subscribe(() => {
@@ -53,6 +55,11 @@ export class Controller {
     window.removeEventListener('popstate', this.onPopState);
     cancelAnimationFrame(this.frame);
     this.teardown();
+  }
+
+  setBranding(branding: Branding): void {
+    this.branding = branding;
+    this.render();
   }
 
   setSettings(settings: Settings): void {
@@ -95,7 +102,7 @@ export class Controller {
     // Only direct children of <html>: cheap, and enough to see the overlay removed.
     this.keeper.observe(document.documentElement, { childList: true });
     document.documentElement.style.setProperty('scrollbar-width', 'none');
-    this.disguise.start(this.theme?.favicon);
+    this.disguise.start(this.favicon());
   }
 
   private teardown(): void {
@@ -122,7 +129,13 @@ export class Controller {
     if (this.host && !this.host.isConnected) document.documentElement.appendChild(this.host);
     const vm = this.viewModel();
     this.theme.update(vm);
-    this.disguise.start(this.theme.favicon, this.theme.documentTitle(vm));
+    this.disguise.start(this.favicon(), this.theme.documentTitle(vm));
+  }
+
+  /** The user's logo as the tab icon when they chose that, otherwise the theme's. */
+  private favicon(): string | undefined {
+    const { icon, logoAsIcon } = this.branding;
+    return (logoAsIcon && icon) || this.theme?.favicon;
   }
 
   private viewModel(): ViewModel {
@@ -136,6 +149,7 @@ export class Controller {
       threadRoot: root,
       loading: !this.gotData,
       unreadCount: inbox.filter((r) => r.unread).length,
+      logoUrl: this.branding.logo,
     };
   }
 

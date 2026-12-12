@@ -6,6 +6,15 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-12
+
+### Added
+
+- Upload your own logo in the settings. It replaces the "Mail" mark in both
+  themes and, optionally, the tab icon. Uploads are re-drawn as small PNGs and
+  kept in local extension storage only.
+- A full settings page (the extension's options), where the upload lives.
+
 ## [1.0.2] - 2026-12-12
 
 ### Added
@@ -58,7 +67,8 @@ First release.
   links to the source code.
 - Chrome (Manifest V3) and Firefox 128+ builds.
 
-[Unreleased]: https://github.com/yatping/socialinbox/compare/v1.0.2...HEAD
+[Unreleased]: https://github.com/yatping/socialinbox/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/yatping/socialinbox/compare/v1.0.2...v1.1.0
 [1.0.2]: https://github.com/yatping/socialinbox/compare/v1.0.1...v1.0.2
 [1.0.1]: https://github.com/yatping/socialinbox/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/yatping/socialinbox/compare/v0.1.1...v1.0.0

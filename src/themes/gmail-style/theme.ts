@@ -4,7 +4,7 @@ import type { InboxRow, ViewModel } from '../../core/theme';
 import { MailTheme, svgFavicon } from '../shared/base';
 import { h, icon } from '../shared/dom';
 import { ICONS } from '../shared/icons';
-import { avatar, body } from '../shared/parts';
+import { avatar, body, LogoSlot } from '../shared/parts';
 import { styles } from './styles';
 
 const FAVICON = svgFavicon(
@@ -27,6 +27,7 @@ export class GmailStyleTheme extends MailTheme {
   favicon = FAVICON;
   protected styles = styles;
   private inboxCount!: HTMLElement;
+  private logo = new LogoSlot('logo', () => [icon(ICONS.mail, 'logo-icon'), h('span', null, 'Mail')]);
 
   protected buildShell() {
     this.inboxCount = h('span', { class: 'count' });
@@ -45,12 +46,7 @@ export class GmailStyleTheme extends MailTheme {
       h(
         'header',
         { class: 'topbar' },
-        h(
-          'div',
-          { class: 'brand' },
-          iconBtn(ICONS.menu, 'Main menu'),
-          h('span', { class: 'logo' }, icon(ICONS.mail, 'logo-icon'), h('span', null, 'Mail')),
-        ),
+        h('div', { class: 'brand' }, iconBtn(ICONS.menu, 'Main menu'), this.logo.el),
         h(
           'label',
           { class: 'search' },
@@ -99,6 +95,7 @@ export class GmailStyleTheme extends MailTheme {
 
   protected override updateChrome(vm: ViewModel) {
     this.inboxCount.textContent = vm.unreadCount ? compactNumber(vm.unreadCount) : '';
+    this.logo.set(vm.logoUrl);
   }
 
   protected renderInbox(vm: ViewModel): Node {

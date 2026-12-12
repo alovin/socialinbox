@@ -1,14 +1,29 @@
+import { loadBranding, onBrandingChanged, saveBranding, type Branding } from '../core/branding';
 import { loadSettings, saveSettings, themeFor, type Settings } from '../core/settings';
 import { sources } from '../sources';
 import { themes } from '../themes';
+import { processLogo } from './logo';
 
 const REPO = 'https://github.com/yatping/socialinbox';
+
+/**
+ * Renders both the toolbar popup and the full settings page (options.html).
+ * The upload lives on the page because some platforms close the popup as
+ * soon as a file picker opens.
+ */
+const isPage = document.body.classList.contains('page');
 
 async function main() {
   const app = document.getElementById('app')!;
   let settings: Settings = await loadSettings();
+  let branding: Branding = await loadBranding();
+  let logoError = '';
+  onBrandingChanged((b) => {
+    branding = b;
+    render();
+  });
 
-  const render = () => {
+  function render(): void {
     app.replaceChildren();
 
     const head = el('header', null, el('h1', null, 'SocialInbox'));
@@ -39,6 +54,7 @@ async function main() {
       list.append(el('div', { class: 'row' }, el('label', { for: select.id }, source.name), select));
     }
     app.append(list);
+    app.append(logoSection());
 
     app.append(
       el(
@@ -64,7 +80,63 @@ async function main() {
         el('span', { class: 'version' }, `v${chrome.runtime.getManifest().version}`),
       ),
     );
-  };
+  }
+
+  function logoSection(): HTMLElement {
+    const preview = branding.logo
+      ? el('img', { class: 'logo-preview', src: branding.logo, alt: 'Your logo' })
+      : el('span', { class: 'logo-default' }, 'Default');
+    const section = el('section', { class: `logo${settings.enabled ? '' : ' disabled'}` });
+    const row = el('div', { class: 'row' }, el('span', null, 'Logo'), preview);
+    section.append(row);
+
+    if (!isPage) {
+      const change = el('button', { type: 'button', class: 'link-button' }, branding.logo ? 'Change…' : 'Upload…');
+      change.addEventListener('click', () => void chrome.runtime.openOptionsPage());
+      row.append(change);
+      return section;
+    }
+
+    const input = el('input', {
+      type: 'file',
+      accept: 'image/png,image/jpeg,image/webp,image/svg+xml,image/gif',
+      id: 'logo-file',
+    }) as HTMLInputElement;
+    input.addEventListener('change', async () => {
+      const file = input.files?.[0];
+      if (!file) return;
+      try {
+        const { logo, icon } = await processLogo(file);
+        logoError = '';
+        await saveBranding({ ...branding, logo, icon });
+      } catch (err) {
+        logoError = err instanceof Error ? err.message : 'That image could not be used.';
+        render();
+      }
+    });
+    const upload = el('label', { for: 'logo-file', class: 'button' }, branding.logo ? 'Change logo…' : 'Upload logo…');
+    const actions = el('div', { class: 'logo-actions' }, input, upload);
+    if (branding.logo) {
+      const remove = el('button', { type: 'button', class: 'link-button' }, 'Remove');
+      remove.addEventListener('click', () => void saveBranding({ ...branding, logo: undefined, icon: undefined }));
+      actions.append(remove);
+    }
+    section.append(actions);
+
+    const asIcon = el('input', { type: 'checkbox', id: 'logo-as-icon' }) as HTMLInputElement;
+    asIcon.checked = branding.logoAsIcon;
+    asIcon.addEventListener('change', () => void saveBranding({ ...branding, logoAsIcon: asIcon.checked }));
+    section.append(el('label', { class: 'check', for: 'logo-as-icon' }, asIcon, 'Also use it as the tab icon'));
+    section.append(
+      el(
+        'p',
+        { class: 'hint small' },
+        'Shown in place of the "Mail" mark. PNG, JPEG, SVG or WebP, up to 5 MB. It stays on this device.',
+      ),
+    );
+    if (logoError) section.append(el('p', { class: 'error' }, logoError));
+    return section;
+  }
 
   render();
 }

@@ -76,6 +76,19 @@ describe('Controller', () => {
     expect(shadow()?.querySelectorAll('[role="listitem"]')).toHaveLength(1);
   });
 
+  it('uses the uploaded logo in the overlay and as the tab icon', async () => {
+    const { store, shadow, controller } = setup();
+    store.add([{ post: makePost({ id: '1' }), origin: 'timeline' }]);
+    await frame();
+    const logo = 'data:image/png;base64,TE9HTw==';
+    const icon = 'data:image/png;base64,SUNPTg==';
+    controller.setBranding({ logo, icon, logoAsIcon: true });
+    expect(shadow()?.querySelector('.custom-logo')?.getAttribute('src')).toBe(logo);
+    expect(document.querySelector<HTMLLinkElement>('link[rel="icon"]')?.href).toBe(icon);
+    controller.setBranding({ logo, icon, logoAsIcon: false });
+    expect(document.querySelector<HTMLLinkElement>('link[rel="icon"]')?.href).not.toBe(icon);
+  });
+
   it('turns off when disabled in settings', async () => {
     const { controller, shadow } = setup();
     controller.setSettings({ enabled: false, themes: {} });

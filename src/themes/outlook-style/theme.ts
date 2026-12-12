@@ -4,7 +4,7 @@ import type { InboxRow, ViewModel } from '../../core/theme';
 import { MailTheme, svgFavicon } from '../shared/base';
 import { h, icon } from '../shared/dom';
 import { ICONS } from '../shared/icons';
-import { avatar, body } from '../shared/parts';
+import { avatar, body, LogoSlot } from '../shared/parts';
 import { styles } from './styles';
 
 const FAVICON = svgFavicon(
@@ -22,6 +22,7 @@ export class OutlookStyleTheme extends MailTheme {
   protected styles = styles;
   protected override splitView = true;
   private inboxCount!: HTMLElement;
+  private logo = new LogoSlot('app-name', () => [document.createTextNode('Mail')]);
   private reading!: HTMLElement;
   private listHead!: HTMLElement;
   private shownThread?: string;
@@ -59,7 +60,7 @@ export class OutlookStyleTheme extends MailTheme {
         'header',
         { class: 'topbar' },
         h('div', { class: 'waffle' }, iconBtn(ICONS.apps, 'App launcher')),
-        h('div', { class: 'app-name' }, 'Mail'),
+        this.logo.el,
         h(
           'label',
           { class: 'search' },
@@ -127,6 +128,7 @@ export class OutlookStyleTheme extends MailTheme {
 
   protected override updateChrome(vm: ViewModel) {
     this.inboxCount.textContent = vm.unreadCount ? compactNumber(vm.unreadCount) : '';
+    this.logo.set(vm.logoUrl);
     this.listHead.replaceChildren(
       h('div', { class: 'list-title' }, 'Inbox', h('span', { class: 'star' }, icon(ICONS.star, 'icon small'))),
       h(

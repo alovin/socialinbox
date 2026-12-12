@@ -21,7 +21,8 @@ a { color: #0f6cbd; }
 .topbar .icon-btn { color: #fff; }
 .topbar .icon-btn:hover { background: rgba(255,255,255,.12); }
 .waffle { width: 48px; display: grid; place-items: center; }
-.app-name { font-size: 16px; font-weight: 600; width: 230px; padding-left: 4px; }
+.custom-logo { display: block; height: 32px; max-width: 200px; box-sizing: border-box; padding: 4px 8px; background: #fff; border-radius: 4px; object-fit: contain; object-position: left center; }
+.app-name { font-size: 16px; font-weight: 600; width: 230px; padding-left: 4px; display: flex; align-items: center; }
 .search { flex: 1; max-width: 560px; height: 32px; background: #fff; border-radius: 4px; display: flex; align-items: center; gap: 8px; padding: 0 10px; color: #0f6cbd; }
 .search input { flex: 1; border: 0; outline: none; font: inherit; color: #242424; background: none; }
 .top-actions { margin-left: auto; display: flex; align-items: center; gap: 2px; }

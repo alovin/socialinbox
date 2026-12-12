@@ -32,6 +32,8 @@ Nothing leaves your browser.
   between the inbox and the real site.
 - **Tab disguise.** While the inbox is showing, the tab's title and icon look
   like a mail client.
+- **Your own logo.** Upload a logo in the settings to show it in place of the
+  "Mail" mark, and as the tab icon if you like. It stays on your device.
 - **Infinite scroll.** Scroll to the bottom and older posts load, just as on
   the site.
 - **Private by design.** No servers, no accounts, no analytics. See the
@@ -87,6 +89,8 @@ usual. The page opens as an inbox.
 - **Reply**, **Forward** and the open-in-new icon switch to the real site, so
   you can act on the post there.
 - Click the toolbar icon to pick a theme for each site or turn SocialInbox off.
+- Choose **Upload…** next to Logo (or open the extension's options) to use your
+  own logo.
 
 ## How it works
 

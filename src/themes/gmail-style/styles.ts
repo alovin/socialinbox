@@ -18,6 +18,7 @@ a { color: #0b57d0; }
 .topbar { height: 64px; display: flex; align-items: center; padding: 8px; gap: 8px; flex: none; }
 .brand { display: flex; align-items: center; width: 238px; gap: 4px; }
 .logo { display: flex; align-items: center; gap: 6px; font-size: 22px; color: #444746; padding-left: 4px; }
+.custom-logo { display: block; height: 40px; max-width: 190px; object-fit: contain; object-position: left center; }
 .logo-icon { width: 30px; height: 30px; fill: #1a73e8; }
 .search {
   flex: 1; max-width: 720px; height: 48px; border-radius: 24px; background: #e9eef6;

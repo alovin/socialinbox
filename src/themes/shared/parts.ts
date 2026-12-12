@@ -66,3 +66,26 @@ export function fileName(m: Media, i: number): string {
   const n = String(i + 1).padStart(4, '0');
   return m.type === 'video' ? `VID_${n}.mp4` : m.type === 'gif' ? `ANIM_${n}.gif` : `IMG_${n}.jpg`;
 }
+
+/**
+ * The brand area in a theme's top bar: the theme's default mark, or the
+ * user's uploaded logo when there is one.
+ */
+export class LogoSlot {
+  readonly el: HTMLElement;
+  private shown: string | undefined | null = null;
+
+  constructor(
+    cls: string,
+    private fallback: () => Node[],
+  ) {
+    this.el = h('span', { class: cls });
+    this.set(undefined);
+  }
+
+  set(url: string | undefined): void {
+    if (url === this.shown) return;
+    this.shown = url;
+    this.el.replaceChildren(...(url ? [h('img', { class: 'custom-logo', src: url, alt: 'Logo' })] : this.fallback()));
+  }
+}

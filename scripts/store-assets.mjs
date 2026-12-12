@@ -20,7 +20,11 @@ rmSync(work, { recursive: true, force: true });
 mkdirSync(work, { recursive: true });
 mkdirSync(out, { recursive: true });
 
+let shots = 0;
 function shoot(url, file, width, height, scale = 1, transparent = false) {
+  // A fresh profile per capture: Chrome can carry window state between runs
+  // that share one, which left a blank strip at the bottom of the slides.
+  const profile = path.join(work, `profile-${shots++}`);
   const args = [
     '--headless=new',
     '--disable-gpu',
@@ -30,7 +34,7 @@ function shoot(url, file, width, height, scale = 1, transparent = false) {
     '--virtual-time-budget=2500',
     '--allow-file-access-from-files',
     '--lang=en-US',
-    `--user-data-dir=${path.join(work, 'profile')}`,
+    `--user-data-dir=${profile}`,
     `--screenshot=${file}`,
   ];
   if (transparent) args.push('--default-background-color=00000000');
@@ -66,10 +70,10 @@ writeFileSync(
   path.join(popupDir, 'index.html'),
   `<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="popup.css">
 <style>:root{color-scheme:light}</style></head><body><main id="app"></main>
-<script>window.chrome={runtime:{getManifest:()=>({version:'${version}'})},storage:{sync:{get:async()=>({enabled:true,themes:{threads:'outlook-style'}}),set:async()=>{}},onChanged:{addListener(){}}}};</script>
+<script>window.chrome={runtime:{getManifest:()=>({version:'${version}'})},storage:{sync:{get:async()=>({enabled:true,themes:{threads:'outlook-style'}}),set:async()=>{}},local:{get:async()=>({}),set:async()=>{}},onChanged:{addListener(){}}}};</script>
 <script src="popup.js"></script></body></html>`,
 );
-shoot(file(path.join(popupDir, 'index.html')), ui.popup, 300, 262, 3);
+shoot(file(path.join(popupDir, 'index.html')), ui.popup, 300, 300, 3);
 
 // 2. Slides.
 const ICON = file(path.join(root, 'static/icons/icon128.png'));
@@ -180,7 +184,7 @@ const slides = [
           <p class="sub" style="margin:18px 0 44px">Press it again and you are back in your inbox. Pick a look for each site from the toolbar.</p>
           <div style="display:flex;align-items:center"><kbd>Alt</kbd><span class="plus">+</span><kbd>Shift</kbd><span class="plus">+</span><kbd>M</kbd></div>
         </div>
-        <div class="window" style="right:96px;top:170px;width:420px;border-radius:18px">
+        <div class="window" style="right:96px;top:190px;width:420px;border-radius:18px">
           <img class="shot" src="${file(ui.popup)}"></div>`,
     ),
   ],
