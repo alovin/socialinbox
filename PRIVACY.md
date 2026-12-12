@@ -39,4 +39,5 @@ Changes to this policy are published in this file in the project's
 
 ## Contact
 
-Open an issue at https://github.com/yatping/socialinbox/issues.
+Email support@orangolabs.com, or open an issue at
+https://github.com/yatping/socialinbox/issues.

@@ -6,6 +6,18 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-12
+
+### Added
+
+- Chrome Web Store listing, screenshots and promo images (`store/`), and
+  `npm run store` to regenerate them.
+
+### Changed
+
+- Clearer extension summary in the store and the browser's extension list.
+- Privacy policy lists support@orangolabs.com as a contact.
+
 ## [0.1.0] - 2026-12-11
 
 First release.
@@ -24,5 +36,6 @@ First release.
   links to the source code.
 - Chrome (Manifest V3) and Firefox 128+ builds.
 
-[Unreleased]: https://github.com/yatping/socialinbox/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/yatping/socialinbox/compare/v0.1.1...HEAD
+[0.1.1]: https://github.com/yatping/socialinbox/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/yatping/socialinbox/releases/tag/v0.1.0

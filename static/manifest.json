@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "SocialInbox",
   "version": "0.0.0",
-  "description": "Browse your social media feeds in a webmail-style inbox. Runs entirely in your browser.",
+  "description": "Read X and Threads as a Gmail- or Outlook-style inbox, with a boss key. Runs entirely in your browser; nothing is sent anywhere.",
   "homepage_url": "https://github.com/yatping/socialinbox",
   "permissions": ["storage"],
   "icons": {
