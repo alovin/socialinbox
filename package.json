@@ -41,7 +41,8 @@
     "format:check": "prettier --check .",
     "check": "npm run typecheck && npm run format:check && npm test",
     "package": "npm run build && node scripts/package.mjs",
-    "store": "node scripts/store-assets.mjs"
+    "store": "node scripts/store-assets.mjs",
+    "social": "node scripts/social-assets.mjs"
   },
   "devDependencies": {
     "@types/chrome": "^0.3.10",

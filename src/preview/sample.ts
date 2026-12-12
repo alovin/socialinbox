@@ -101,14 +101,54 @@ const REPLIES: [Author, string, number][] = [
   [TOM, 'Count me in for next Friday. I’ll bring coffee ☕', 12],
 ];
 
-export function samplePosts(now = Date.now()): ParsedPost[] {
-  const out: ParsedPost[] = FEED.map(([author, text, scenes, ago], i) => ({
+// A Traditional Chinese feed for Chinese-language promo images (preview `sample=zh`).
+const ZH = {
+  WING: person('陳詠琪', 'wingkei.c'),
+  KAREN: person('林嘉欣', 'karenlam'),
+  HO: person('何俊傑', 'ho.chunkit'),
+  MANDY: person('張美琪', 'mandy_cheung'),
+  JASON: person('黃志明', 'jasonwong'),
+  YAN: person('李欣妍', 'yan.lee'),
+  CAFE: person('街角咖啡室', 'cornercafe.hk'),
+  MTR: person('城市交通資訊', 'citytransit.hk'),
+  DESIGN: person('設計週報', 'designweekly.tw'),
+  TECH: person('科技早報', 'technews.daily'),
+};
+
+const ZH_FEED: [Author, string, string[], number][] = [
+  [ZH.WING, '朝早行山先返工 ☀️\n五點起身，八點落山，值得！下星期五同一條路線，有冇人一齊？', ['dawn', 'lake'], 38],
+  [ZH.JASON, '新版註冊流程今日上線 🎉\n頭幾個鐘註冊人數升咗 12%，多謝每一位幫手測試嘅同事。', [], 52],
+  [ZH.DESIGN, '10 個真正有人睇嘅儀表板設計\n本月訪問咗幾個團隊，附改版前後對比。', ['grid'], 75],
+  [ZH.KAREN, '季度計劃會議紀錄已上載\n檢討會改咗去星期四，請大家星期三前補充議程。', [], 96],
+  [ZH.MTR, '服務更新：4 號線因中環附近維修，班次延誤約 10 分鐘。', [], 120],
+  [ZH.YAN, '終於砌好個書櫃\n用咗三個週末，仲要臨時去多一次五金舖。', ['shelf'], 160],
+  [ZH.HO, '講句真心話：大部分會議其實兩行字就講完。', [], 190],
+  [ZH.CAFE, '秋季限定咖啡豆到貨\n焦糖、橙皮加少少肉桂，星期日前第一杯免費。', ['coffee'], 230],
+  [ZH.MANDY, '週末書單\n1. 系統思考入門\n2. 如何寫得清楚\n3. 試算表簡史', [], 290],
+  [ZH.TECH, '本週重點：更快的建置、更細的檔案\n五個改動令我哋 CI 時間減半。', [], 420],
+  [ZH.WING, '旅行相終於執好 📸\n兩星期、四個城市，影咗太多門口。', ['city', 'dawn'], 520],
+  [ZH.JASON, '小貼士：收工前寫低聽日第一件要做嘅事。', [], 760],
+  [ZH.YAN, '露台番茄撐過咗颱風 🍅', ['garden'], 1500],
+  [ZH.KAREN, '無障礙設計工作坊筆記\n最大嘅改善其實最簡單：標籤、對比度同焦點次序。', [], 2100],
+  [ZH.HO, '第一個 10 公里完成 🏃\n慢慢跑，但好開心。', [], 2600],
+];
+
+const ZH_REPLIES: [Author, string, number][] = [
+  [ZH.KAREN, '好靚呀！係邊條路線？', 30],
+  [ZH.WING, '北面停車場出發嘅山脊環線，大約 6 公里，好易行。', 24],
+  [ZH.HO, '下星期五算我一份，我帶咖啡 ☕', 12],
+];
+
+export function samplePosts(now = Date.now(), lang: 'en' | 'zh' = 'en'): ParsedPost[] {
+  const feed = lang === 'zh' ? ZH_FEED : FEED;
+  const replies = lang === 'zh' ? ZH_REPLIES : REPLIES;
+  const out: ParsedPost[] = feed.map(([author, text, scenes, ago], i) => ({
     origin: 'timeline',
     post: makePost(`p${i}`, author, text, now - ago * 60_000, scenes, i),
   }));
-  out[6]!.post.repostedBy = JONAS;
+  out[6]!.post.repostedBy = lang === 'zh' ? ZH.JASON : JONAS;
   out[0]!.post.metrics = { likes: 248, reposts: 12, replies: 3, views: 5400 };
-  for (const [i, [author, text, ago]] of REPLIES.entries()) {
+  for (const [i, [author, text, ago]] of replies.entries()) {
     out.push({
       origin: 'thread',
       post: {

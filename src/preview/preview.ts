@@ -1,6 +1,6 @@
 // Theme preview page for development: renders a theme with sample posts and
 // no extension APIs. Query params: ?theme=<id>&thread=<postId>&now=<ISO time>&lang=<BCP 47>&logo=demo
-// (`logo=demo` shows a made-up company logo, as if the user had uploaded one).
+// (`sample=zh` uses Traditional Chinese posts; `logo=demo` shows a made-up company logo, as if the user had uploaded one).
 // (`now` pins the clock and `lang` the formatting locale, for stable screenshots).
 import type { SourceAdapter } from '../core/adapter';
 import { PostStore } from '../core/store';
@@ -30,7 +30,7 @@ const adapter: SourceAdapter = {
 
 const store = new PostStore();
 const controller = new Controller(adapter, store, { enabled: true, themes: { preview: themeId } });
-store.add(samplePosts(Date.now()));
+store.add(samplePosts(Date.now(), params.get('sample') === 'zh' ? 'zh' : 'en'));
 if (params.get('logo') === 'demo') {
   const logo = demoLogo();
   controller.setBranding({ logo, icon: logo, logoAsIcon: false });
