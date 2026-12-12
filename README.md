@@ -9,8 +9,11 @@
 A browser extension that shows your social feeds as a webmail inbox.
 Nothing leaves your browser.
 
+**[Add to Chrome](https://chromewebstore.google.com/detail/socialinbox/fpeaegipegfhcloaemiedcjdfmjheoac)** · [Firefox and other browsers](#install)
+
 [![CI](https://github.com/yatping/socialinbox/actions/workflows/ci.yml/badge.svg)](https://github.com/yatping/socialinbox/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![Chrome Web Store](https://img.shields.io/chrome-web-store/v/fpeaegipegfhcloaemiedcjdfmjheoac?label=Chrome%20Web%20Store)](https://chromewebstore.google.com/detail/socialinbox/fpeaegipegfhcloaemiedcjdfmjheoac)
 [![Latest release](https://img.shields.io/github/v/release/yatping/socialinbox)](https://github.com/yatping/socialinbox/releases/latest)
 ![Chrome](https://img.shields.io/badge/Chrome-MV3-4285F4)
 ![Firefox](https://img.shields.io/badge/Firefox-128%2B-FF7139)
@@ -56,6 +59,12 @@ More sites and themes can be added without touching the existing ones; see
 [Contributing](#contributing).
 
 ## Install
+
+### Chrome, Edge, Brave (recommended)
+
+Install SocialInbox from the
+[Chrome Web Store](https://chromewebstore.google.com/detail/socialinbox/fpeaegipegfhcloaemiedcjdfmjheoac). It updates
+automatically. Edge and Brave can install from the Chrome Web Store too.
 
 ### From a release (no build needed)
 

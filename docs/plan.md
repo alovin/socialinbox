@@ -40,5 +40,5 @@ Each step is one commit.
 - Actions (like, reply) routed to the site's own controls.
 - Folder mapping (e.g. "Following" vs "For you" as folders).
 - Search box filtering the loaded posts.
-- Store listings (Chrome Web Store, Firefox Add-ons).
+- Firefox Add-ons listing (the Chrome Web Store listing is live).
 - More sources (Bluesky, Mastodon, Reddit) and themes.

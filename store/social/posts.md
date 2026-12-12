@@ -3,7 +3,8 @@
 圖片：`zh-1-cover.png` … `zh-5-free.png`（1080×1080，Threads／Instagram／Facebook 多圖貼文），
 `zh-x-banner.png`（1600×900，X 用）。重新產生：`npm run social`。
 
-上架 Chrome 線上應用程式商店後，把連結換成商店網址（一般人比較習慣從商店安裝）。
+Chrome 線上應用程式商店：https://chromewebstore.google.com/detail/socialinbox/fpeaegipegfhcloaemiedcjdfmjheoac
+（圖片上的 GitHub 網址保留，用來說明開源；文案的連結一律用商店網址。）
 
 ## Threads（主力）
 
@@ -19,7 +20,7 @@
 🏢 還能換上公司 Logo，看起來更逼真
 🔒 免費、開源，資料完全不會離開你的瀏覽器
 
-連結 👉 github.com/yatping/socialinbox
+免費安裝 👉 https://chromewebstore.google.com/detail/socialinbox/fpeaegipegfhcloaemiedcjdfmjheoac
 
 歡迎試用，有任何建議都可以留言跟我說 🙏
 ```
@@ -27,6 +28,8 @@
 > Threads 主文建議不加 hashtag，改在第一則留言補「#Chrome擴充功能 #上班族」，或用 Threads 的主題標籤功能選一個主題。
 
 ## Instagram
+
+> Instagram 文案裡的網址不能點，請把商店網址放在個人檔案的連結欄位。
 
 ```
 上班滑社群，看起來卻像在認真回信 📥
@@ -59,7 +62,8 @@ SocialInbox 是一個免費的 Chrome 擴充功能，
 ✅ 可以上傳公司 Logo，看起來更像公司信箱
 ✅ 免費、開源（MIT 授權），沒有伺服器、不蒐集任何資料
 
-👉 github.com/yatping/socialinbox
+👉 免費安裝：https://chromewebstore.google.com/detail/socialinbox/fpeaegipegfhcloaemiedcjdfmjheoac
+💻 原始碼：github.com/yatping/socialinbox
 
 支援 Chrome 和 Firefox，歡迎試用、分享給需要的同事 🤫
 ```
@@ -91,6 +95,9 @@ SocialInbox 是一個免費的 Chrome 擴充功能，
 程式碼開源（MIT 授權），可以自己檢查：
 https://github.com/yatping/socialinbox
 
+Chrome 線上應用程式商店（Edge、Brave 也能裝）：
+https://chromewebstore.google.com/detail/socialinbox/fpeaegipegfhcloaemiedcjdfmjheoac
+
 還在持續改進中，有遇到問題或想要的功能，歡迎留言或到 GitHub 開 issue，謝謝！
 ```
 
@@ -103,7 +110,7 @@ SocialInbox：免費開源的 Chrome 擴充功能，
 把動態變成 Gmail／Outlook 風格的收件匣，Alt+Shift+M 一鍵切換。
 資料不會離開你的瀏覽器。
 
-github.com/yatping/socialinbox
+https://chromewebstore.google.com/detail/socialinbox/fpeaegipegfhcloaemiedcjdfmjheoac
 ```
 
 ## 發文小建議

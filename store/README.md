@@ -1,5 +1,7 @@
 # Store publishing
 
+Live listing: [Chrome Web Store](https://chromewebstore.google.com/detail/socialinbox/fpeaegipegfhcloaemiedcjdfmjheoac)
+
 - [`listing.md`](listing.md): every field for the Chrome Web Store dashboard,
   ready to paste.
 - [`assets/`](assets): store icon, screenshots and promo tiles.

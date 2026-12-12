@@ -1,8 +1,9 @@
 # X launch post (English)
 
 Images: `en-x-1-inbox.png` … `en-x-5-private.png` (1600×900, shown uncropped on X).
-Regenerate with `npm run social`. Swap the GitHub link for the Chrome Web Store link once the
-listing is live. Character counts follow X's rules (a link counts as 23).
+Regenerate with `npm run social`. Links go to the Chrome Web Store listing
+(https://chromewebstore.google.com/detail/socialinbox/fpeaegipegfhcloaemiedcjdfmjheoac); the images keep the GitHub address to show it is open source.
+Character counts follow X's rules (a link counts as 23).
 
 ## Option A: one post (attach images 1–4)
 
@@ -15,7 +16,7 @@ Alt+Shift+M flips back to the real site.
 
 Free, open source, and nothing leaves your browser.
 
-github.com/yatping/socialinbox
+https://chromewebstore.google.com/detail/socialinbox/fpeaegipegfhcloaemiedcjdfmjheoac
 ```
 
 ## Option B: a thread
@@ -57,8 +58,9 @@ Pick a Gmail-style or Outlook-style look for each site, and upload your company 
 ```
 No servers, no accounts, no analytics. It reads the posts your browser has already loaded and never sends anything anywhere.
 
-MIT licensed, for Chrome and Firefox. Feedback and PRs welcome 🙏
+Free on the Chrome Web Store, MIT licensed. Code and Firefox build on GitHub 🙏
 
+https://chromewebstore.google.com/detail/socialinbox/fpeaegipegfhcloaemiedcjdfmjheoac
 github.com/yatping/socialinbox
 ```
 
