@@ -1,5 +1,5 @@
 // Building blocks both mail themes use for post content.
-import { colorFor, initials } from '../../core/email';
+import { colorFor, initials, statsOf } from '../../core/email';
 import type { Author, Media, Post } from '../../core/model';
 import { h, icon, richText } from './dom';
 import { ICONS } from './icons';
@@ -17,14 +17,19 @@ export function avatar(author: Author, cls = 'avatar'): HTMLElement {
   return img;
 }
 
-/** Post body: text, a forwarded-message block for quotes, and attachments. */
-export function body(post: Post, cls: { text: string; quote: string; attachments: string }): HTMLElement {
+/** Post body: text, a forwarded-message block for quotes, attachments and a quiet stats line. */
+export function body(
+  post: Post,
+  cls: { text: string; quote: string; attachments: string; stats?: string },
+): HTMLElement {
+  const stats = cls.stats ? statsOf(post.metrics) : '';
   return h(
     'div',
     null,
     post.text ? h('div', { class: cls.text }, richText(post.text)) : null,
     post.quoted ? quoteBlock(post.quoted, cls) : null,
     post.media.length ? attachments(post.media, cls.attachments) : null,
+    stats ? h('div', { class: cls.stats }, stats) : null,
   );
 }
 

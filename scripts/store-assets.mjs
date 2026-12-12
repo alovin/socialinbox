@@ -29,6 +29,7 @@ function shoot(url, file, width, height, scale = 1, transparent = false) {
     `--force-device-scale-factor=${scale}`,
     '--virtual-time-budget=2500',
     '--allow-file-access-from-files',
+    '--lang=en-US',
     `--user-data-dir=${path.join(work, 'profile')}`,
     `--screenshot=${file}`,
   ];
@@ -39,7 +40,8 @@ function shoot(url, file, width, height, scale = 1, transparent = false) {
 
 // A fixed weekday afternoon, so rows show times like a busy inbox.
 const NOW = '2026-12-09T15:30:00';
-const preview = (q) => `file://${root}/dist/preview/index.html?${q}&now=${NOW}`;
+// Store visitors are mostly US English: "5.4K views", US-style dates.
+const preview = (q) => `file://${root}/dist/preview/index.html?${q}&now=${NOW}&lang=en-US`;
 const file = (p) => `file://${p}`;
 
 // 1. Raw UI captures at 2x for crisp downscaling.

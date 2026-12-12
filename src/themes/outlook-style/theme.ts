@@ -273,7 +273,11 @@ export class OutlookStyleTheme extends MailTheme {
           h('div', { class: 'when' }, longDate(p.createdAt)),
         ),
       ),
-      h('div', { class: 'card-body' }, body(p, { text: 'msg-text', quote: 'quote', attachments: 'atts' })),
+      h(
+        'div',
+        { class: 'card-body' },
+        body(p, { text: 'msg-text', quote: 'quote', attachments: 'atts', stats: 'stats' }),
+      ),
     );
   }
 }

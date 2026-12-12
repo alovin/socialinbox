@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { initials, relative, shortDate, snippetOf, subjectOf } from '../src/core/email';
+import { initials, relative, shortDate, snippetOf, statsOf, subjectOf } from '../src/core/email';
 import { makePost } from './helpers';
 
 describe('email mapping', () => {
@@ -30,6 +30,15 @@ describe('email mapping', () => {
     expect(shortDate(new Date(2026, 2, 3).getTime(), now)).toMatch(/3/);
     expect(relative(now - 2 * 3600_000, now)).toBe('2 hours ago');
     expect(relative(now - 1000, now)).toBe('just now');
+  });
+
+  it('formats stats as a quiet metadata line', () => {
+    // Compact numbers follow the user's locale ("1.5K" in en-US, "1.5k" in en-GB).
+    expect(statsOf({ likes: 171, reposts: 6, replies: 1, views: 1500 })).toMatch(
+      /^171 likes · 6 reposts · 1 reply · 1\.5K views$/i,
+    );
+    expect(statsOf({ likes: 1, reposts: 0 })).toBe('1 like');
+    expect(statsOf({})).toBe('');
   });
 
   it('makes initials', () => {

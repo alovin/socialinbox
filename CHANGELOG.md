@@ -6,6 +6,14 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.0.2] - 2026-12-12
+
+### Added
+
+- Each message in a conversation shows its stats as a quiet line under the
+  body, like mail metadata: "171 likes · 6 reposts · 3 replies · 1.5K views".
+  Zero counts are left out, and numbers follow your locale.
+
 ## [1.0.1] - 2026-12-12
 
 ### Fixed
@@ -50,7 +58,8 @@ First release.
   links to the source code.
 - Chrome (Manifest V3) and Firefox 128+ builds.
 
-[Unreleased]: https://github.com/yatping/socialinbox/compare/v1.0.1...HEAD
+[Unreleased]: https://github.com/yatping/socialinbox/compare/v1.0.2...HEAD
+[1.0.2]: https://github.com/yatping/socialinbox/compare/v1.0.1...v1.0.2
 [1.0.1]: https://github.com/yatping/socialinbox/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/yatping/socialinbox/compare/v0.1.1...v1.0.0
 [0.1.1]: https://github.com/yatping/socialinbox/compare/v0.1.0...v0.1.1

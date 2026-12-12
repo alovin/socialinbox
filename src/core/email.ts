@@ -1,5 +1,5 @@
 // How a post is presented as an email. Shared by every theme so they agree.
-import type { Post } from './model';
+import type { Metrics, Post } from './model';
 
 const SUBJECT_MAX = 90;
 
@@ -95,6 +95,22 @@ export function colorFor(key: string): string {
   let h = 0;
   for (const c of key) h = (h * 31 + c.charCodeAt(0)) >>> 0;
   return `hsl(${h % 360} 45% 45%)`;
+}
+
+/**
+ * Engagement as a quiet metadata line, e.g. "171 likes · 6 reposts · 3 replies · 1.5K views".
+ * Zero and unknown counts are left out; returns '' when there is nothing to show.
+ */
+export function statsOf(m: Metrics): string {
+  const parts: string[] = [];
+  const add = (n: number | undefined, one: string, many: string) => {
+    if (n) parts.push(`${compactNumber(n)} ${n === 1 ? one : many}`);
+  };
+  add(m.likes, 'like', 'likes');
+  add(m.reposts, 'repost', 'reposts');
+  add(m.replies, 'reply', 'replies');
+  add(m.views, 'view', 'views');
+  return parts.join(' · ');
 }
 
 export function compactNumber(n: number | undefined): string {

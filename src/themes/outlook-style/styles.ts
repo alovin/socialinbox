@@ -97,6 +97,7 @@ a { color: #0f6cbd; }
 .card-body { padding: 16px 0 0 52px; }
 .msg-text { white-space: pre-wrap; word-wrap: break-word; font-size: 15px; line-height: 1.45; }
 .quote { margin-top: 16px; padding-top: 12px; border-top: 1px solid #e0e0e0; color: #424242; font-size: 13px; }
+.stats { margin-top: 14px; font-size: 12px; color: #707070; }
 .atts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
 .atts-item { width: 200px; border: 1px solid #e0e0e0; border-radius: 4px; overflow: hidden; display: flex; flex-direction: column; text-decoration: none; color: #242424; }
 .atts-item img { height: 110px; width: 100%; object-fit: cover; background: #f5f5f5; }

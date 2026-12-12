@@ -5,7 +5,12 @@ import { themes } from '../src/themes';
 import { makePost } from './helpers';
 
 function vm(over: Partial<ViewModel> = {}): ViewModel {
-  const a = makePost({ id: 'a', text: 'Subject A\nbody', media: [{ type: 'image', url: 'https://img/1.jpg' }] });
+  const a = makePost({
+    id: 'a',
+    text: 'Subject A\nbody',
+    media: [{ type: 'image', url: 'https://img/1.jpg' }],
+    metrics: { likes: 12, replies: 3, reposts: 0 },
+  });
   const b = makePost({
     id: 'b',
     text: '<img src=x onerror=alert(1)>',
@@ -56,6 +61,7 @@ describe.each(Object.entries(themes))('theme %s', (_id, { create }) => {
     theme.update(vm({ view: 'thread', thread: posts, threadRoot: posts[0] }));
     expect(root.querySelectorAll('article')).toHaveLength(2);
     expect(root.textContent).toContain('IMG_0001.jpg');
+    expect(root.querySelector('.stats')?.textContent).toBe('12 likes · 3 replies');
     theme.unmount();
     expect(root.childNodes).toHaveLength(0);
   });

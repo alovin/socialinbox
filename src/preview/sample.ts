@@ -107,10 +107,16 @@ export function samplePosts(now = Date.now()): ParsedPost[] {
     post: makePost(`p${i}`, author, text, now - ago * 60_000, scenes, i),
   }));
   out[6]!.post.repostedBy = JONAS;
+  out[0]!.post.metrics = { likes: 248, reposts: 12, replies: 3, views: 5400 };
   for (const [i, [author, text, ago]] of REPLIES.entries()) {
     out.push({
       origin: 'thread',
-      post: { ...makePost(`r${i}`, author, text, now - ago * 60_000, [], i), conversationId: 'p0', inReplyToId: 'p0' },
+      post: {
+        ...makePost(`r${i}`, author, text, now - ago * 60_000, [], i),
+        conversationId: 'p0',
+        inReplyToId: 'p0',
+        metrics: { likes: [18, 9, 4][i], replies: i === 0 ? 1 : 0 },
+      },
     });
   }
   return out;

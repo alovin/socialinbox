@@ -95,6 +95,7 @@ a { color: #0b57d0; }
 .msg-text { white-space: pre-wrap; word-wrap: break-word; color: #222; font: 14px/1.5 Arial, sans-serif; }
 .quote { margin-top: 16px; padding-left: 12px; border-left: 1px solid #ccc; color: #500050; font-size: 13px; }
 .quote .msg-text { color: #500050; }
+.stats { margin-top: 14px; font-size: 12px; color: #5f6368; }
 .atts { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; padding-top: 16px; border-top: 1px solid #f1f3f4; }
 .atts-item { width: 180px; height: 120px; border: 1px solid #dadce0; border-radius: 8px; overflow: hidden; display: flex; flex-direction: column; text-decoration: none; color: #1f1f1f; }
 .atts-item img { flex: 1; min-height: 0; object-fit: cover; width: 100%; background: #f1f3f4; }
