@@ -101,42 +101,42 @@ const REPLIES: [Author, string, number][] = [
   [TOM, 'Count me in for next Friday. I’ll bring coffee ☕', 12],
 ];
 
-// A Traditional Chinese feed for Chinese-language promo images (preview `sample=zh`).
+// A Traditional Chinese (Taiwan) feed for Chinese-language promo images (preview `sample=zh`).
 const ZH = {
-  WING: person('陳詠琪', 'wingkei.c'),
-  KAREN: person('林嘉欣', 'karenlam'),
-  HO: person('何俊傑', 'ho.chunkit'),
-  MANDY: person('張美琪', 'mandy_cheung'),
-  JASON: person('黃志明', 'jasonwong'),
-  YAN: person('李欣妍', 'yan.lee'),
-  CAFE: person('街角咖啡室', 'cornercafe.hk'),
-  MTR: person('城市交通資訊', 'citytransit.hk'),
+  YIJUN: person('陳怡君', 'yijun.chen'),
+  YATING: person('王雅婷', 'yating_w'),
+  JIAHAO: person('林家豪', 'jiahao.lin'),
+  SHIHAN: person('黃詩涵', 'shihan.h'),
+  ZHIMING: person('張志明', 'zhiming.c'),
+  CHENGEN: person('李承恩', 'chengen.lee'),
+  CAFE: person('巷口咖啡', 'alleycafe.tw'),
+  TRANSIT: person('城市交通資訊', 'citytransit.tw'),
   DESIGN: person('設計週報', 'designweekly.tw'),
   TECH: person('科技早報', 'technews.daily'),
 };
 
 const ZH_FEED: [Author, string, string[], number][] = [
-  [ZH.WING, '朝早行山先返工 ☀️\n五點起身，八點落山，值得！下星期五同一條路線，有冇人一齊？', ['dawn', 'lake'], 38],
-  [ZH.JASON, '新版註冊流程今日上線 🎉\n頭幾個鐘註冊人數升咗 12%，多謝每一位幫手測試嘅同事。', [], 52],
-  [ZH.DESIGN, '10 個真正有人睇嘅儀表板設計\n本月訪問咗幾個團隊，附改版前後對比。', ['grid'], 75],
-  [ZH.KAREN, '季度計劃會議紀錄已上載\n檢討會改咗去星期四，請大家星期三前補充議程。', [], 96],
-  [ZH.MTR, '服務更新：4 號線因中環附近維修，班次延誤約 10 分鐘。', [], 120],
-  [ZH.YAN, '終於砌好個書櫃\n用咗三個週末，仲要臨時去多一次五金舖。', ['shelf'], 160],
-  [ZH.HO, '講句真心話：大部分會議其實兩行字就講完。', [], 190],
-  [ZH.CAFE, '秋季限定咖啡豆到貨\n焦糖、橙皮加少少肉桂，星期日前第一杯免費。', ['coffee'], 230],
-  [ZH.MANDY, '週末書單\n1. 系統思考入門\n2. 如何寫得清楚\n3. 試算表簡史', [], 290],
-  [ZH.TECH, '本週重點：更快的建置、更細的檔案\n五個改動令我哋 CI 時間減半。', [], 420],
-  [ZH.WING, '旅行相終於執好 📸\n兩星期、四個城市，影咗太多門口。', ['city', 'dawn'], 520],
-  [ZH.JASON, '小貼士：收工前寫低聽日第一件要做嘅事。', [], 760],
-  [ZH.YAN, '露台番茄撐過咗颱風 🍅', ['garden'], 1500],
-  [ZH.KAREN, '無障礙設計工作坊筆記\n最大嘅改善其實最簡單：標籤、對比度同焦點次序。', [], 2100],
-  [ZH.HO, '第一個 10 公里完成 🏃\n慢慢跑，但好開心。', [], 2600],
+  [ZH.YIJUN, '上班前先去爬山 ☀️\n五點起床、八點下山，超值得！下週五同一條步道，有人要一起嗎？', ['dawn', 'lake'], 38],
+  [ZH.ZHIMING, '新版註冊流程今天上線 🎉\n前幾個小時註冊人數就成長了 12%，謝謝每一位幫忙測試的同事。', [], 52],
+  [ZH.DESIGN, '10 個真的有人在看的儀表板設計\n這個月訪問了幾個團隊，附上改版前後對比。', ['grid'], 75],
+  [ZH.YATING, '季度規劃會議紀錄已上傳\n檢討會改到週四，請大家週三前補充議程。', [], 96],
+  [ZH.TRANSIT, '營運資訊：藍線因站區維修，班距延長約 10 分鐘，請提早出門。', [], 120],
+  [ZH.SHIHAN, '書櫃終於組好了\n花了三個週末，還臨時多跑了一趟五金行。', ['shelf'], 160],
+  [ZH.JIAHAO, '說句真心話：大部分的會議，兩行字就能講完。', [], 190],
+  [ZH.CAFE, '秋季限定咖啡豆到貨\n焦糖、橙皮加一點肉桂，週日前第一杯免費。', ['coffee'], 230],
+  [ZH.CHENGEN, '週末書單\n1. 系統思考入門\n2. 如何把文章寫清楚\n3. 試算表簡史', [], 290],
+  [ZH.TECH, '本週重點：更快的建置、更小的檔案\n五個改動讓我們的 CI 時間少了一半。', [], 420],
+  [ZH.YIJUN, '旅行照片終於整理好了 📸\n兩週、四個城市，拍了太多張門。', ['city', 'dawn'], 520],
+  [ZH.ZHIMING, '小技巧：下班前先寫好明天第一件要做的事。', [], 760],
+  [ZH.SHIHAN, '陽台的小番茄撐過颱風了 🍅', ['garden'], 1500],
+  [ZH.YATING, '無障礙設計工作坊筆記\n最大的改善其實最簡單：標籤、對比和焦點順序。', [], 2100],
+  [ZH.JIAHAO, '第一個 10 公里完賽 🏃\n跑得很慢，但超開心。', [], 2600],
 ];
 
 const ZH_REPLIES: [Author, string, number][] = [
-  [ZH.KAREN, '好靚呀！係邊條路線？', 30],
-  [ZH.WING, '北面停車場出發嘅山脊環線，大約 6 公里，好易行。', 24],
-  [ZH.HO, '下星期五算我一份，我帶咖啡 ☕', 12],
+  [ZH.YATING, '好美喔！這是哪一條步道？', 30],
+  [ZH.YIJUN, '從北邊停車場出發的稜線環狀步道，大約 6 公里，很好走。', 24],
+  [ZH.JIAHAO, '下週五算我一份，我帶咖啡 ☕', 12],
 ];
 
 export function samplePosts(now = Date.now(), lang: 'en' | 'zh' = 'en'): ParsedPost[] {
@@ -146,7 +146,7 @@ export function samplePosts(now = Date.now(), lang: 'en' | 'zh' = 'en'): ParsedP
     origin: 'timeline',
     post: makePost(`p${i}`, author, text, now - ago * 60_000, scenes, i),
   }));
-  out[6]!.post.repostedBy = lang === 'zh' ? ZH.JASON : JONAS;
+  out[6]!.post.repostedBy = lang === 'zh' ? ZH.ZHIMING : JONAS;
   out[0]!.post.metrics = { likes: 248, reposts: 12, replies: 3, views: 5400 };
   for (const [i, [author, text, ago]] of replies.entries()) {
     out.push({

@@ -20,16 +20,34 @@ rmSync(work, { recursive: true, force: true });
 mkdirSync(work, { recursive: true });
 mkdirSync(out, { recursive: true });
 
+// Headless Chrome sometimes renders a viewport shorter than --window-size,
+// leaving a blank strip at the bottom. Fixed-size pages are therefore drawn in
+// an iframe with PAD/2 of space above and below, and sips (which always crops
+// from the centre) cuts back to exactly width x height.
+const PAD = 200;
+let frames = 0;
+function framed(url, width, height) {
+  const wrapper = path.join(work, `frame-${frames++}.html`);
+  writeFileSync(
+    wrapper,
+    `<!DOCTYPE html><html><body style="margin:0;padding-top:${PAD / 2}px">` +
+      `<iframe src="${url}" width="${width}" height="${height}" style="border:0;display:block"></iframe></body></html>`,
+  );
+  return `file://${wrapper}`;
+}
+function cropTo(png, width, height) {
+  execFileSync('sips', ['--cropToHeightWidth', String(height), String(width), png], { stdio: 'ignore' });
+}
+
 let shots = 0;
-function shoot(url, file, width, height, scale = 1, transparent = false) {
-  // A fresh profile per capture: Chrome can carry window state between runs
-  // that share one, which left a blank strip at the bottom of the slides.
+function shoot(url, file, width, height, scale = 1, transparent = false, fixed = false) {
+  // A fresh profile per capture, so no window state carries over between captures.
   const profile = path.join(work, `profile-${shots++}`);
   const args = [
     '--headless=new',
     '--disable-gpu',
     '--hide-scrollbars',
-    `--window-size=${width},${height}`,
+    `--window-size=${width},${fixed ? height + PAD : height}`,
     `--force-device-scale-factor=${scale}`,
     '--virtual-time-budget=2500',
     '--allow-file-access-from-files',
@@ -38,8 +56,9 @@ function shoot(url, file, width, height, scale = 1, transparent = false) {
     `--screenshot=${file}`,
   ];
   if (transparent) args.push('--default-background-color=00000000');
-  execFileSync(CHROME, [...args, url], { stdio: 'ignore' });
+  execFileSync(CHROME, [...args, fixed ? framed(url, width, height) : url], { stdio: 'ignore' });
   if (!existsSync(file)) throw new Error(`Chrome did not write ${file}`);
+  if (fixed) cropTo(file, width * scale, height * scale);
 }
 
 // A fixed weekday afternoon, so rows show times like a busy inbox.
@@ -266,7 +285,7 @@ for (const [name, html] of slides) {
   writeFileSync(htmlPath, html);
   const [w, h] = name === 'promo-small' ? [440, 280] : name === 'promo-marquee' ? [1400, 560] : [1280, 800];
   const png = path.join(work, `${name}.png`);
-  shoot(file(htmlPath), png, w, h);
+  shoot(file(htmlPath), png, w, h, 1, false, true);
   // The store wants opaque images; JPEG has no alpha channel.
   execFileSync(
     'sips',

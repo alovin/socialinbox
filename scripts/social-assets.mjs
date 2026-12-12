@@ -1,4 +1,4 @@
-// Renders Traditional Chinese promo images for social media into store/social/:
+// Renders Traditional Chinese (Taiwan) promo images for social media into store/social/:
 // five 1080x1080 squares (Threads, Instagram, Facebook carousel) and one
 // 1600x900 image for X. UI captures use the made-up Chinese sample feed.
 //
@@ -19,30 +19,50 @@ rmSync(work, { recursive: true, force: true });
 mkdirSync(work, { recursive: true });
 mkdirSync(out, { recursive: true });
 
+// Headless Chrome sometimes renders a viewport shorter than --window-size,
+// leaving a blank strip at the bottom. Fixed-size pages are therefore drawn in
+// an iframe with PAD/2 of space above and below, and sips (which always crops
+// from the centre) cuts back to exactly width x height.
+const PAD = 200;
+let frames = 0;
+function framed(url, width, height) {
+  const wrapper = path.join(work, `frame-${frames++}.html`);
+  writeFileSync(
+    wrapper,
+    `<!DOCTYPE html><html><body style="margin:0;padding-top:${PAD / 2}px">` +
+      `<iframe src="${url}" width="${width}" height="${height}" style="border:0;display:block"></iframe></body></html>`,
+  );
+  return `file://${wrapper}`;
+}
+function cropTo(png, width, height) {
+  execFileSync('sips', ['--cropToHeightWidth', String(height), String(width), png], { stdio: 'ignore' });
+}
+
 let shots = 0;
-function shoot(url, file, width, height, scale = 1) {
+function shoot(url, file, width, height, scale = 1, fixed = false) {
   execFileSync(
     CHROME,
     [
       '--headless=new',
       '--disable-gpu',
       '--hide-scrollbars',
-      `--window-size=${width},${height}`,
+      `--window-size=${width},${fixed ? height + PAD : height}`,
       `--force-device-scale-factor=${scale}`,
       '--virtual-time-budget=2500',
       '--allow-file-access-from-files',
       `--user-data-dir=${path.join(work, `profile-${shots++}`)}`,
       `--screenshot=${file}`,
-      url,
+      fixed ? framed(url, width, height) : url,
     ],
     { stdio: 'ignore' },
   );
   if (!existsSync(file)) throw new Error(`Chrome did not write ${file}`);
+  if (fixed) cropTo(file, width * scale, height * scale);
 }
 
 const file = (p) => `file://${p}`;
 const preview = (q) =>
-  file(path.join(root, 'dist/preview/index.html')) + `?${q}&sample=zh&lang=zh-HK&now=2026-12-09T15:30:00`;
+  file(path.join(root, 'dist/preview/index.html')) + `?${q}&sample=zh&lang=zh-TW&now=2026-12-09T15:30:00`;
 
 // 1. UI captures at 2x.
 const ui = {
@@ -125,7 +145,7 @@ const images = [
       BG.blue,
       glows('#60a5fa', '#22d3ee') +
         page(1) +
-        top('把 Threads 和 X<br>偽裝成電郵收件匣', '上班滑社交媒體，看起來就像在處理工作郵件。') +
+        top('把 Threads 和 X<br>偽裝成 Email 收件匣', '上班滑社群，看起來就像在認真回信。') +
         browser(ui.inbox, 'Inbox (15) - Mail', SQ_WINDOW),
     ),
   ],
@@ -139,8 +159,8 @@ const images = [
       BG.indigo,
       glows('#a5b4fc', '#f0abfc') +
         page(2) +
-        top('留言變成電郵往來', '貼文和回覆排成郵件對話，<br>相片和影片變成附件。') +
-        browser(ui.thread, '朝早行山先返工 ☀️ - Mail', SQ_WINDOW),
+        top('留言變成郵件往來', '貼文和留言排成一串信件，<br>照片和影片變成附件。') +
+        browser(ui.thread, '上班前先去爬山 ☀️ - Mail', SQ_WINDOW),
     ),
   ],
   [
@@ -156,8 +176,8 @@ const images = [
         `<div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 80px">
           ${badge}<h1>一鍵切換<br>老闆經過也不怕</h1>
           <div style="display:flex;align-items:center;margin:70px 0 76px"><kbd>Alt</kbd><span class="plus">+</span><kbd>Shift</kbd><span class="plus">+</span><kbd>M</kbd></div>
-          <p class="sub">按一下回到真正的網站，再按一下回到收件匣。<br>連分頁標題和圖示都一併偽裝。</p>
-          <p class="sub" style="font-size:24px;margin-top:22px;color:rgba(255,255,255,.62)">Mac 用 Option ⌥ + Shift ⇧ + M</p></div>`,
+          <p class="sub">按一下切回原本的網站，再按一下回到收件匣。<br>連分頁標題和圖示都一起偽裝。</p>
+          <p class="sub" style="font-size:24px;margin-top:22px;color:rgba(255,255,255,.62)">Mac 請按 Option ⌥ + Shift ⇧ + M</p></div>`,
     ),
   ],
   [
@@ -170,8 +190,8 @@ const images = [
       BG.teal,
       glows('#7dd3fc', '#5eead4') +
         page(4) +
-        top('換上公司 Logo，更加逼真', '兩種郵件介面任你揀，<br>還可以上載自己的標誌。') +
-        browser(ui.outlook, '朝早行山先返工 ☀️ - Mail', SQ_WINDOW),
+        top('換上公司 Logo<br>看起來更逼真', '兩種信箱介面任你選，<br>還能上傳自己的 Logo。') +
+        browser(ui.outlook, '上班前先去爬山 ☀️ - Mail', SQ_WINDOW),
     ),
   ],
   [
@@ -187,9 +207,9 @@ const images = [
         `<div style="position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:0 90px">
           <div style="text-align:center">${badge}<h1>免費・開源・零追蹤</h1></div>
           <div style="display:grid;gap:22px;margin:56px 0 60px">
-            <div class="card"><b>🔒 資料不離開你的電腦</b><span>沒有伺服器、沒有帳戶，所有內容都在瀏覽器內處理。</span></div>
-            <div class="card"><b>🚫 不收集任何資料</b><span>沒有分析、沒有廣告，什麼都不會傳送出去。</span></div>
-            <div class="card"><b>💻 MIT 授權開源</b><span>每一行程式碼都可以在 GitHub 上查看。</span></div>
+            <div class="card"><b>🔒 資料不會離開你的電腦</b><span>沒有伺服器、不用註冊帳號，全部在瀏覽器裡完成。</span></div>
+            <div class="card"><b>🚫 不蒐集任何資料</b><span>沒有追蹤、沒有廣告，什麼都不會傳出去。</span></div>
+            <div class="card"><b>💻 MIT 授權開源</b><span>每一行程式碼都公開在 GitHub 上。</span></div>
           </div>
           <div style="text-align:center"><span class="pill">支援 Chrome 和 Firefox</span><span class="pill">Threads ・ X</span></div>
           <p class="sub" style="text-align:center;margin-top:30px;font-size:27px">github.com/yatping/socialinbox</p></div>`,
@@ -205,8 +225,8 @@ const images = [
       BG.blue,
       glows('#60a5fa', '#22d3ee') +
         `<div style="position:absolute;left:100px;top:0;bottom:0;width:560px;display:flex;flex-direction:column;justify-content:center">
-          <div>${badge}</div><h1 style="font-size:66px">把 Threads 和 X<br>偽裝成電郵</h1>
-          <p class="sub" style="margin-top:24px">Gmail 或 Outlook 風格收件匣，<br>一鍵切換回原網站。<br>免費、開源、資料不外傳。</p></div>` +
+          <div>${badge}</div><h1 style="font-size:66px">把 Threads 和 X<br>偽裝成 Email</h1>
+          <p class="sub" style="margin-top:24px">Gmail 或 Outlook 風格的收件匣，<br>一鍵切回原本的網站。<br>免費、開源、資料不外流。</p></div>` +
         browser(ui.inbox, 'Inbox (15) - Mail', 'left:730px;top:150px;width:1100px'),
     ),
   ],
@@ -215,6 +235,6 @@ const images = [
 for (const [name, w, h, html] of images) {
   const htmlPath = path.join(work, `${name}.html`);
   writeFileSync(htmlPath, html);
-  shoot(file(htmlPath), path.join(out, `${name}.png`), w, h);
+  shoot(file(htmlPath), path.join(out, `${name}.png`), w, h, 1, true);
 }
 console.log(`Wrote ${images.length} images to ${path.relative(root, out)}/`);
