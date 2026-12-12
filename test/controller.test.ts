@@ -67,6 +67,15 @@ describe('Controller', () => {
     expect(shadow()?.querySelectorAll('[role="listitem"]')).toHaveLength(1);
   });
 
+  it('puts the overlay back if the site removes it', async () => {
+    const { store, shadow } = setup();
+    store.add([{ post: makePost({ id: '1' }), origin: 'timeline' }]);
+    await frame();
+    document.getElementById('socialinbox-root')!.remove();
+    await frame();
+    expect(shadow()?.querySelectorAll('[role="listitem"]')).toHaveLength(1);
+  });
+
   it('turns off when disabled in settings', async () => {
     const { controller, shadow } = setup();
     controller.setSettings({ enabled: false, themes: {} });

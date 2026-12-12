@@ -95,7 +95,9 @@ export function scanThreadsDocument(doc: Document): ParsedPost[] {
   const out: ParsedPost[] = [];
   for (const script of doc.querySelectorAll('script[type="application/json"]')) {
     const text = script.textContent ?? '';
-    if (!text.includes('thread_items')) continue;
+    // Feeds embed `thread_items`; post pages embed `data.media` with replies.
+    // Every post object carries `text_post_app_info`, so look for that.
+    if (!text.includes('text_post_app_info')) continue;
     try {
       out.push(...parseThreads('', JSON.parse(text)));
     } catch {

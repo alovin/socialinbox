@@ -6,6 +6,15 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.0.1] - 2026-12-12
+
+### Fixed
+
+- Threads: a conversation showed for a moment and then went blank when
+  Threads loaded the post as a new page. Post pages embed the post and its
+  replies in the HTML without `thread_items`, and the page scan skipped them.
+- The overlay is put back immediately if a site removes it from the page.
+
 ## [1.0.0] - 2026-12-12
 
 First stable release, published to the Chrome Web Store. No functional
@@ -41,7 +50,8 @@ First release.
   links to the source code.
 - Chrome (Manifest V3) and Firefox 128+ builds.
 
-[Unreleased]: https://github.com/yatping/socialinbox/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/yatping/socialinbox/compare/v1.0.1...HEAD
+[1.0.1]: https://github.com/yatping/socialinbox/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/yatping/socialinbox/compare/v0.1.1...v1.0.0
 [0.1.1]: https://github.com/yatping/socialinbox/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/yatping/socialinbox/releases/tag/v0.1.0

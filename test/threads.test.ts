@@ -100,6 +100,13 @@ describe('Threads page scan', () => {
     const parsed = scanThreadsDocument(doc);
     expect(parsed.map((p) => p.post.text)).toEqual(['Server-rendered first post']);
   });
+
+  it('reads a server-rendered post page: the post and its replies, with no thread_items', () => {
+    const doc = new DOMParser().parseFromString(read('post-page.html'), 'text/html');
+    const parsed = scanThreadsDocument(doc);
+    expect(parsed.map((p) => p.post.id)).toEqual(['DRoot01', 'DSelf02', 'DRep003', 'DRep004', 'DRep005']);
+    expect(parsed.every((p) => p.origin === 'thread' && p.post.conversationId === '5001')).toBe(true);
+  });
 });
 
 describe('Threads adapter', () => {

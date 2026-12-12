@@ -20,6 +20,10 @@ export class Controller {
   private frame = 0;
   private disguise: TabDisguise;
   private gotData = false;
+  /** Puts the overlay back if the site removes it (e.g. React re-rendering the document). */
+  private keeper = new MutationObserver(() => {
+    if (this.host && this.theme && !this.host.isConnected) document.documentElement.appendChild(this.host);
+  });
   private unsubscribe: () => void;
 
   constructor(
@@ -88,6 +92,8 @@ export class Controller {
       }
     }
     if (!this.host.isConnected) document.documentElement.appendChild(this.host);
+    // Only direct children of <html>: cheap, and enough to see the overlay removed.
+    this.keeper.observe(document.documentElement, { childList: true });
     document.documentElement.style.setProperty('scrollbar-width', 'none');
     this.disguise.start(this.theme?.favicon);
   }
@@ -96,6 +102,7 @@ export class Controller {
     this.theme?.unmount();
     this.theme = undefined;
     this.themeId = undefined;
+    this.keeper.disconnect();
     this.host?.remove();
     document.documentElement.style.removeProperty('scrollbar-width');
     this.disguise.stop();
