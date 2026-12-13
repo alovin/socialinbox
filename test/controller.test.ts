@@ -67,6 +67,14 @@ describe('Controller', () => {
     expect(shadow()?.querySelectorAll('[role="listitem"]')).toHaveLength(1);
   });
 
+  it('says Loading, not empty, while a reloaded page is still settling', async () => {
+    const { store, shadow } = setup();
+    // Data arrives, but nothing for the inbox yet (e.g. only a thread reply).
+    store.add([{ post: makePost({ id: 'r', conversationId: 'c9' }), origin: 'thread' }]);
+    await frame();
+    expect(shadow()?.textContent).toContain('Loading');
+  });
+
   it('puts the overlay back if the site removes it', async () => {
     const { store, shadow } = setup();
     store.add([{ post: makePost({ id: '1' }), origin: 'timeline' }]);

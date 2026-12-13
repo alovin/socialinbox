@@ -202,6 +202,11 @@ export class OutlookStyleTheme extends MailTheme {
 
   private renderReading(vm: ViewModel): void {
     const root = vm.view === 'thread' ? vm.threadRoot : undefined;
+    if (!root && vm.view === 'thread' && vm.loading) {
+      this.shownThread = undefined;
+      this.reading.replaceChildren(h('div', { class: 'nothing' }, h('div', { class: 'faint' }, 'Loading…')));
+      return;
+    }
     if (!root) {
       this.shownThread = undefined;
       this.reading.replaceChildren(

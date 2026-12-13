@@ -7,6 +7,12 @@ import type { InboxRow, Theme, ViewActions, ViewModel } from '../core/theme';
 import { themes } from '../themes';
 
 const HOST_ID = 'socialinbox-root';
+/**
+ * After a page load, how long an empty inbox (or a conversation whose post has
+ * not arrived) still counts as loading. Sites like Threads reload the page when
+ * a conversation is opened or closed, and their data lands a second or two later.
+ */
+export const SETTLE_MS = 6000;
 
 /** Owns the overlay: which theme is mounted, inbox vs thread, the boss key and the tab disguise. */
 export class Controller {
@@ -21,6 +27,8 @@ export class Controller {
   private frame = 0;
   private disguise: TabDisguise;
   private gotData = false;
+  private readonly started = Date.now();
+  private settleTimer = 0;
   /** Puts the overlay back if the site removes it (e.g. React re-rendering the document). */
   private keeper = new MutationObserver(() => {
     if (this.host && this.theme && !this.host.isConnected) document.documentElement.appendChild(this.host);
@@ -45,6 +53,8 @@ export class Controller {
     }
     window.addEventListener('keydown', this.onKey, true);
     window.addEventListener('popstate', this.onPopState);
+    // Re-render once settling ends, so a truly empty view stops saying "Loading".
+    this.settleTimer = window.setTimeout(() => this.schedule(), SETTLE_MS);
     this.apply();
   }
 
@@ -54,6 +64,7 @@ export class Controller {
     window.removeEventListener('keydown', this.onKey, true);
     window.removeEventListener('popstate', this.onPopState);
     cancelAnimationFrame(this.frame);
+    clearTimeout(this.settleTimer);
     this.teardown();
   }
 
@@ -147,10 +158,14 @@ export class Controller {
       inbox,
       thread: root ? this.store.conversation(root.conversationId) : [],
       threadRoot: root,
-      loading: !this.gotData,
+      loading: !this.gotData || (this.settling() && (this.view === 'thread' ? !root : !inbox.length)),
       unreadCount: inbox.filter((r) => r.unread).length,
       logoUrl: this.branding.logo,
     };
+  }
+
+  private settling(): boolean {
+    return Date.now() - this.started < SETTLE_MS;
   }
 
   /** One row per conversation, in the order the site showed them. */

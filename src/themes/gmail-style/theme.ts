@@ -185,6 +185,14 @@ export class GmailStyleTheme extends MailTheme {
   protected renderThread(vm: ViewModel): Node {
     const root = vm.threadRoot;
     const posts = vm.thread.length ? vm.thread : root ? [root] : [];
+    if (!posts.length && vm.loading) {
+      const back = h(
+        'button',
+        { class: 'icon-btn', title: 'Back to Inbox', on: { click: () => this.actions.back() } },
+        icon(ICONS.back),
+      );
+      return h('div', null, h('div', { class: 'toolbar' }, back), h('div', { class: 'empty' }, 'Loading…'));
+    }
     return h(
       'div',
       null,
